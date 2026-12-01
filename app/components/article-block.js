@@ -110,7 +110,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     '& h2': {
       color: '#252a2d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontStyle: 'normal',
       fontWeight: 400,
       paddingTop: '2rem',
@@ -169,7 +169,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     '& h1': {
       color: '#252a2d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'center',
       fontSize: '3.4375rem',
       fontWeight: 600,
@@ -206,7 +206,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     '& h2': {
       color: '#252a2d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '2.125rem',
       fontWeight: 400,
@@ -223,7 +223,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
         marginTop: '1rem',
       },
       '$thumbnail &': {
-        fontFamily: 'Newsreader, serif',
+        fontFamily: 'Inter, sans-serif',
         fontSize: '1rem',
         fontWeight: 'normal',
         lineHeight: '1.5rem',
@@ -235,7 +235,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     '& h3, & h4, & h5': {
       color: '#252a2d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '1.5rem',
       fontWeight: 500,
@@ -251,7 +251,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     '& h6': {
       color: '#252a2d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '1.25rem',
       fontWeight: 500,
@@ -372,7 +372,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     textAlign: 'left',
     '& h1': {
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '3.4375rem',
       fontWeight: 600,
       lineHeight: 1.1,
@@ -409,7 +409,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       },
       '& h2': {
         color: '#80664a',
-        fontFamily: 'Newsreader, serif',
+        fontFamily: 'Inter, sans-serif',
         fontSize: '2.625rem',
         fontWeight: 600,
         lineHeight: 1.15,
@@ -420,7 +420,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       },
       '& h3, & h4, & h5, & h6': {
         color: '#80664a',
-        fontFamily: 'Newsreader, serif',
+        fontFamily: 'Inter, sans-serif',
         fontSize: '2rem',
         fontWeight: 600,
         lineHeight: 1.2,
@@ -482,7 +482,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     '& h2': {
       maxWidth: '40rem',
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '2rem',
       fontWeight: 500,
       lineHeight: 1.25,

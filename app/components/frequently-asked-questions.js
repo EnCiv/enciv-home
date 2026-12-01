@@ -102,7 +102,7 @@ const useStyles = createUseStyles(theme => ({
     width: '100%',
   },
   headerStyle: props => ({
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     textAlign: 'center',
     color: props.mode === 'dark' ? '#fff' : theme.colors.textBrown,
     fontSize: '3.4375rem',
@@ -177,7 +177,7 @@ const useStyles = createUseStyles(theme => ({
     },
   },
   questionStyle: {
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '1.5rem',
     fontWeight: 500,
     lineHeight: 1.3,

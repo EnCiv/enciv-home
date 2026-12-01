@@ -95,7 +95,7 @@ const useStyles = createUseStyles(theme => ({
   heading: props => ({
     margin: 0,
     color: props.mode === 'dark' ? '#fff' : theme.colors.textBrown,
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '2rem',
     fontWeight: 400,
     lineHeight: 1.2,

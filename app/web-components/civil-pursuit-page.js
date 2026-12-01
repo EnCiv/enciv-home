@@ -280,7 +280,7 @@ const useStyles = createUseStyles({
     padding: '0 0 5.5rem',
     '& $heroTitle': {
       color: '#fbbc0d',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '4.6875rem',
       fontWeight: 600,
       lineHeight: 1.07,
@@ -355,7 +355,7 @@ const useStyles = createUseStyles({
     margin: '0 auto 3rem',
     '& h2': {
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '3.375rem',
       fontWeight: 400,
       lineHeight: 1.1,
@@ -501,7 +501,7 @@ const useStyles = createUseStyles({
   buildCopy: {
     '& h2': {
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '3.4375rem',
       fontWeight: 400,
       lineHeight: 1.1,
@@ -538,7 +538,7 @@ const useStyles = createUseStyles({
   volunteerCopy: {
     '& h2': {
       color: '#0c28aa',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '3.4375rem',
       fontWeight: 400,
       margin: '0 0 1.5rem',

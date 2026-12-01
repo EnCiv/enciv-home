@@ -102,7 +102,7 @@ const MarkdownWithImage = props => {
       ? {
           h2: {
             component: AnimatedMarkdownHeading,
-            props: { style: { fontFamily: 'Newsreader, serif' } },
+            props: { style: { fontFamily: 'Inter, sans-serif' } },
           },
           h3: formLinkMode
             ? { component: MarkdownFormLink, props: { mode: formLinkMode } }
@@ -265,10 +265,10 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     textAlign: 'center',
     flex: 1,
     '& h1': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
     },
     '& h2': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '3rem',
       lineHeight: '3.5rem',
@@ -283,7 +283,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       },
     },
     '& h3': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '2rem',
       fontWeight: 600,
@@ -291,7 +291,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       marginBlockEnd: 0,
     },
     '& h4': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '1.75rem',
       fontWeight: 600,
@@ -299,7 +299,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       marginBlockEnd: 0,
     },
     '& h5': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '1.5rem',
       fontWeight: 600,
@@ -307,7 +307,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       marginBlockEnd: 0,
     },
     '& h6': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       textAlign: 'left',
       fontSize: '1.25rem',
       marginBlockStart: 0,
@@ -424,7 +424,7 @@ const useFormLinkStyles = createUseStyles(theme => ({
     backgroundColor: '#fff',
     boxShadow: '0 0.25rem 1rem rgba(42, 34, 27, 0.06)',
     color: theme.colors.textBrown,
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '1.5rem',
     fontWeight: 500,
     lineHeight: 1.3,
@@ -474,7 +474,7 @@ const useFormLinkStyles = createUseStyles(theme => ({
     gap: '1rem',
     padding: '1.375rem 1.5rem',
     color: theme.colors.textBrown,
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '1.5rem',
     fontWeight: 500,
     lineHeight: 1.3,

@@ -76,7 +76,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     padding: '2rem',
     textAlign: 'left',
     '& h2': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '2rem',
       fontWeight: 600,
       lineHeight: 1.15,

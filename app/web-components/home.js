@@ -246,7 +246,7 @@ const useStyles = createUseStyles({
     },
   },
   missionTitle: {
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '3.4375rem',
     lineHeight: 1.1,
     fontWeight: 400,
@@ -262,7 +262,7 @@ const useStyles = createUseStyles({
   },
   speakTitle: {
     color: '#80664a',
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '3.4375rem',
     lineHeight: 1.1,
     fontWeight: 400,
@@ -357,7 +357,7 @@ const useStyles = createUseStyles({
     },
   },
   featureTitle: {
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '2.625rem',
     lineHeight: 1.15,
     fontWeight: 400,

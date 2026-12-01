@@ -413,7 +413,7 @@ function BrevoForm(props) {
                 textAlign: 'left',
                 fontWeight: 600,
                 lineHeight: 1.15,
-                fontFamily: 'Newsreader, serif',
+                fontFamily: 'Inter, sans-serif',
                 color: '#343433',
                 backgroundColor: 'transparent',
               }}

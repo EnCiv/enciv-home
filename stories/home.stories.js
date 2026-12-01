@@ -269,7 +269,7 @@ const useAssetGalleryStyles = createUseStyles({
     gap: '1rem',
     '& h1': {
       margin: 0,
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '2.5rem',
       fontWeight: 500,
     },

@@ -86,7 +86,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
   },
   subject: {
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontSize: '1.375rem',
     fontWeight: 500,
     lineHeight: '1.75rem',

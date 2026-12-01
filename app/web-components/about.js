@@ -195,7 +195,7 @@ const useStyles = createUseStyles({
     },
     '& h2': {
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '3.4375rem',
       lineHeight: 1.1,
       fontWeight: 400,
@@ -212,7 +212,7 @@ const useStyles = createUseStyles({
     },
     '& h3': {
       color: '#80664a',
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '2.625rem',
       lineHeight: 1.15,
       fontWeight: 400,
@@ -301,7 +301,7 @@ const useStyles = createUseStyles({
       },
     },
     '& h3 + p': {
-      fontFamily: 'Newsreader, serif',
+      fontFamily: 'Inter, sans-serif',
       fontSize: '1.5rem',
       fontWeight: 500,
       lineHeight: 1.3,

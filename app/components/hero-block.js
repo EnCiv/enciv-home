@@ -415,7 +415,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     fontSize: '1em', // override the default H1
     textWrap: 'nowrap',
     display: 'block',
-    fontFamily: 'Newsreader, serif',
+    fontFamily: 'Inter, sans-serif',
     fontStyle: 'normal',
     fontWeight: props.variant === 'homepage' ? 600 : 800,
     lineHeight: props.variant === 'homepage' ? '1.0667em' : '1.2em',

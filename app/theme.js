@@ -7,7 +7,7 @@ export const breakpoints = {
 
 export const typography = {
   bodyFont: 'Inter, sans-serif',
-  headingFont: 'Newsreader, serif',
+  headingFont: 'Inter, sans-serif',
   headingWeight: 700,
 }
 
