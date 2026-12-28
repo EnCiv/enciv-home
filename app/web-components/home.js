@@ -10,6 +10,7 @@ import { BrevoHelmet } from '../components/brevo-join'
 import { breakpoints } from '../theme'
 import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes, useRevealOnView } from '../components/animated-heading'
 
+// The Home page's concern cards are defined here, not in the page's iota blocks.
 const concerns = [
   {
     text: 'We’re fed up with (and frankly scared of) the current political system',
@@ -75,6 +76,13 @@ function RevealImage({ className, src, alt = '' }) {
   )
 }
 
+/** ## Home(props)
+ * Builds the Home page from the configured hero, deliberations, and FAQ,
+ * alongside the mission and concern sections defined in this file.
+ * [iotas.json](../../iotas.json) also uses it for /home and
+ * /national-deliberations.
+ * [Redesign retrospective](../../docs/main-pages-redesign.md)
+ */
 export default function Home(props) {
   const { location, blocks } = props
   const classes = useStyles()

@@ -1,0 +1,103 @@
+# Main pages redesign: retrospective specification and implementation
+
+This record was reconstructed from the branch, its commits, and
+[issue #97](https://github.com/EnCiv/enciv-home/issues/97) after implementation.
+It is not a record of prior approval. The issue and
+[PR #98](https://github.com/EnCiv/enciv-home/pull/98) do not currently describe
+acceptance criteria or link the design; the original Figma reference and the
+reasons for specific visual choices still need confirmation.
+
+## Purpose and intended experience
+
+The branch implements a main-page redesign, beginning with a homepage Figma
+mockup, and carries its presentation through the mission, tools, article, and
+other pages. Visitors can discover deliberations, learn about EnCiv and its
+tools, read articles, and join the community. The changes preserve existing
+content sources and actions where the implementation still uses them; this is
+not a blanket claim that every previous page behavior is unchanged.
+
+## Implemented scope
+
+- **Home:** [`Home`](../app/web-components/home.js) selects the hero,
+  deliberations, and FAQ from the supplied blocks, and renders additional
+  mission and concern sections in the component. Deliberations still come
+  from the `get-civil-pursuit-questions` socket API. The question block
+  distinguishes loading, empty, and invalid-response states.
+- **Mission and tools:** [`About`](../app/web-components/about.js) renders
+  Markdown from the page data. When the subject is `Our Tools`, it splits
+  sections at level-three headings and renders them in reverse order. Thus
+  changing the subject or heading structure can change presentation.
+- **Civil Pursuit:** a new `/civil-pursuit` iota points to
+  [`CivilPursuitPage`](../app/web-components/civil-pursuit-page.js), with
+  product steps, a discussion link, a registration link, and volunteer
+  information. The page currently displays the title “Civic Pursuit”; confirm
+  whether that wording is intended. Its trust-logo section is commented out
+  pending approvals, as noted in the source.
+- **Articles and forms:** article cards render a text excerpt rather than
+  nested article markup; full articles can embed a signup form. The blog
+  requests articles in batches of ten. On the IRS forms page, `formLinkMode`
+  changes eligible Markdown headings into PDF links. An `ActionButton`
+  without an action opens the signup form; an action can instead navigate or
+  invoke a callback.
+- **Site shell:** navigation includes the new product page; a skip link targets
+  the main content, and an absent iota renders a not-found page with routes
+  back to Home and Articles.
+
+Page configuration is in [`iotas.json`](../iotas.json). The redesigned
+homepage does not render every block in that data, so editing an unused block
+alone will not change its corresponding hard-coded section.
+
+## Design and implementation decisions
+
+- Heading and image reveals use intersection observers so animations start as
+  content enters view. The heading helper falls back to visible content when
+  the observer is unavailable, bounds the text-reveal duration, and disables
+  its motion for reduced-motion preferences. Individual components also
+  implement their own reveals; their behavior should be checked separately.
+- Article previews extract text and suppress the embedded signup form to keep
+  a card preview distinct from the full interactive article.
+- [`app/theme.js`](../app/theme.js) holds local typography, breakpoint, and
+  heading-motion values. The application and Storybook also use the
+  `civil-pursuit` theme; many component-specific visual values remain local.
+  This branch does not yet satisfy the draft guideline requiring all visual
+  values in the theme, and the intended consolidation or exceptions need
+  review rather than an invented rationale.
+- [`HeroBlock`](../app/components/hero-block.js) has a homepage variant and
+  several presentation controls used by other pages. These retain the current
+  interfaces; whether the styling options should instead be grouped into
+  purpose-based variants remains a design question.
+- The branch pins `civil-pursuit` to a commit rather than the previous
+  semver range. The commit describes this as temporary for the UI redesign.
+  Before deployment, confirm the intended dependency and that the manifest,
+  lockfile, and installed package agree.
+
+## Verification and review
+
+The existing [`App` stories](../stories/app.stories.js) include navigation,
+Home, About, tools, the product page, not-found, and article pagination;
+[`Home` stories](../stories/home.stories.js) use mock socket responses. Other
+component stories cover the hero, FAQ, Markdown, and article views. Mocked
+stories do not verify live socket data or external services.
+
+For review, run the applicable Storybook build and interaction tests, and
+inspect representative pages at narrow and wide parent widths. Check keyboard
+navigation, focus, reduced motion, loading and empty deliberations, article
+and signup behavior, and the actual assets. Report the commands and results;
+this retrospective does not claim that these checks were run or passed.
+
+Automated accessibility testing is currently disabled in
+[`.storybook/preview.js`](../.storybook/preview.js), and the Storybook
+test-runner no longer runs its axe hooks. The previous runner comment cited
+navigation during scans as a problem; confirm the current status and agree
+on manual or automated accessibility verification before review.
+
+## Open questions
+
+- Locate the Figma source and confirm acceptance criteria and intentional
+  changes from the previous site, especially homepage content and ordering.
+- Confirm product naming, the trust-logo approvals, and the temporary
+  `civil-pursuit` pin.
+- Identify which visual values and component interfaces should be brought
+  into alignment with the coding guidelines, and document accepted exceptions.
+- Verify real deliberation data, signup integration, navigation, responsive
+  layouts, and accessibility independently of the mocked Storybook stories.

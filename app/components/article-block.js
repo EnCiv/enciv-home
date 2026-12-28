@@ -17,7 +17,8 @@ export default function ArticleBlock(props) {
   const { article = {}, className, mode = 'light', vState = 'article', ...otherProps } = props
   const isThumbnail = vState === 'thumbnail'
   const classes = useStylesFromThemeFunction({ mode })
-  // to allow articles to embed a signup form - but not in the thumbnail
+  // Keep signup forms in full articles, not inside the clickable preview cards
+  // rendered by ArticleThumbnailsBlock.
   const replace = domNode => {
     if (domNode.type === 'tag' && domNode.name === 'signupform') {
       return isThumbnail ? null : <SignupForm style={{ backgroundColor: 'unset' }} />

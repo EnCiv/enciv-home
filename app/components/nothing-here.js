@@ -1,8 +1,17 @@
 // https://github.com/EnCiv/main-design/issues/97
+/**
+ * # nothing-here.js
+ * Shows the page-not-found message when a visitor follows an unknown URL.
+ * [Redesign retrospective](../../docs/main-pages-redesign.md)
+ */
 import React from 'react'
 import { createUseStyles } from 'react-jss'
 import { breakpoints } from '../theme'
 
+/** ## NothingHere()
+ * Offers links to Home and Articles so visitors can continue browsing.
+ * [App](./app.js) renders it when no page iota is found.
+ */
 function NothingHere() {
   const classes = useStyles()
   return (

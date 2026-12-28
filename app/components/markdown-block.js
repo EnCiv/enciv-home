@@ -29,9 +29,15 @@ function AnimatedMarkdownHeading({ as: Element = 'h2', className, children, ...o
   )
 }
 
+/** ## MarkdownFormLink(props)
+ * Turns linked headings into form links for the IRS forms page.
+ * MarkdownWithImage selects it when `formLinkMode` is set, as on the
+ * IRS forms page in [iotas.json](../../iotas.json).
+ */
 function MarkdownFormLink({ mode = 'button', className, children, ...otherProps }) {
   const classes = useFormLinkStyles()
   const link = React.Children.toArray(children).find(child => React.isValidElement(child) && child.type === 'a')
+  // On the IRS forms page, leave headings without a link as headings.
   if (!link?.props.href) {
     return (
       <AnimatedMarkdownHeading as="h3" className={className} {...otherProps}>

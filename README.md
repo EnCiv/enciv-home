@@ -9,6 +9,10 @@ Here's how to:
 - [Install this repo](https://github.com/EnCiv/.github/wiki/Getting-Started-%E2%80%90-Repo-Setup)
 - [Contribute](https://github.com/EnCiv/.github/wiki/Contributing)
 - [React Coding and Style Guidlines](https://github.com/EnCiv/.github/wiki/React-Coding-and-Style-Guidelines)
+- [Documentation and comments for agent handoff](./docs/agent-documentation-guidelines.md)
+
+For the main-page redesign, its implementation choices, and review questions,
+see the [redesign retrospective](./docs/main-pages-redesign.md).
 
 ## Note on deploying and switching between NODE_ENV=development and NODE_ENV=production
 

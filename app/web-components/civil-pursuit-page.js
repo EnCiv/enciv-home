@@ -1,4 +1,10 @@
 // https://github.com/EnCiv/enciv-home/issues/97
+/**
+ * # civil-pursuit-page.js
+ * Shows visitors how Civil Pursuit works and where they can join a
+ * discussion, build with the platform, or volunteer.
+ * [Redesign retrospective](../../docs/main-pages-redesign.md)
+ */
 import React, { useEffect, useRef, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
@@ -102,6 +108,10 @@ function ProcessIcon({ name }) {
   )
 }
 
+/** ## CivilPursuitPage()
+ * Renders the product page at /civil-pursuit.
+ * The route is configured in [iotas.json](../../iotas.json).
+ */
 export default function CivilPursuitPage() {
   const classes = useStyles()
 
