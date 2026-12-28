@@ -68,6 +68,8 @@ blocks; the active mission and concern content lives in their configured blocks.
   per-file objects; unrelated values and common CSS keywords need not be coupled.
   Status colors include the existing signup and question-form variants; their
   different colors are intentional and should not be merged without design review.
+  The [Styles/Theme Storybook directory](../stories/styles/theme.stories.js)
+  displays these values, their uses, and shared style examples.
   The application and Storybook also use the separate `civil-pursuit` theme.
 - [`HeroBlock`](../app/components/hero-block.js) has a homepage variant and
   several presentation controls used by other pages. These retain the current
