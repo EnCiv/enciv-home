@@ -6,6 +6,11 @@ import ActionButton from './action-button'
 import { useMediaQuery } from '@react-hook/media-query'
 import { theme } from 'civil-pursuit'
 import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes } from './animated-heading'
+import { typography, colors, fontSizes, borderRadii, fontWeights, spacing } from '../theme'
+
+const heroActionStyleValues = {
+  homepagePadding: '1.125rem 1.5625rem',
+}
 
 const startFontSize = 4
 const maxSubjectWidthRatio = 0.9 // maximum width for the subject text as a percent of the screen width
@@ -31,7 +36,7 @@ const HeroBlock = props => {
     compact = false,
     showScrollCue = true,
     featherBottom = true,
-    featherBottomColor = '#f2f0ed',
+    featherBottomColor = colors.mutedSurface,
     darkenImage = true,
     actionBevel = false,
     ...otherProps
@@ -199,7 +204,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     height: props.height || 'auto',
     aspectRatio: props.variant === 'homepage' && !props.compact ? '1446 / 1160' : '1.56 / 1',
     maxHeight: '100rem',
-    backgroundColor: props.variant === 'homepage' ? '#f2f0ed' : '#171717',
+    backgroundColor: props.variant === 'homepage' ? colors.mutedSurface : '#171717',
     position: 'relative',
     display: props.variant === 'homepage' ? 'flex' : 'block',
     flexDirection: 'column',
@@ -254,7 +259,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     ...(props.variant === 'homepage'
       ? {}
       : {
-          marginBottom: '4rem',
+          marginBottom: spacing.extraWide,
           '&:hover::before': {
             boxShadow: 'inset 0 0 3rem rgba(255, 255, 255, 0.14)',
           },
@@ -330,8 +335,8 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     padding: 0,
     border: 0,
     background: 'transparent',
-    color: '#fff',
-    fontSize: '2.5rem',
+    color: colors.white,
+    fontSize: fontSizes.headingMedium,
     lineHeight: 1,
     cursor: 'pointer',
     textShadow: '0 0.125rem 0.5rem rgba(0, 0, 0, 0.65)',
@@ -341,7 +346,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
       top: '40%',
-      fontSize: '2rem',
+      fontSize: fontSizes.headingSmall,
     },
   },
   heroImage: props => ({
@@ -415,7 +420,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     fontSize: '1em', // override the default H1
     textWrap: 'nowrap',
     display: 'block',
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
     fontWeight: props.variant === 'homepage' ? 600 : 800,
     lineHeight: props.variant === 'homepage' ? '1.0667em' : '1.2em',
@@ -484,9 +489,9 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   action: props =>
     props.variant === 'homepage'
       ? {
-          padding: '1.125rem 1.5625rem',
-          fontWeight: 600,
-          borderRadius: '0.5rem',
+          padding: heroActionStyleValues.homepagePadding,
+          fontWeight: fontWeights.semibold,
+          borderRadius: borderRadii.medium,
           '@media (max-width: 42rem)': {
             width: '100%',
             boxSizing: 'border-box',
@@ -496,8 +501,8 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   secondaryAction: props =>
     props.variant === 'homepage'
       ? {
-          padding: '1.125rem 1.5625rem',
-          fontWeight: 600,
+          padding: heroActionStyleValues.homepagePadding,
+          fontWeight: fontWeights.semibold,
           '@media (max-width: 42rem)': {
             width: '100%',
             boxSizing: 'border-box',

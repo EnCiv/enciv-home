@@ -2,6 +2,11 @@
 import React from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
+import { typography, borderRadii, spacing, padding, fontSizes, fontWeights, lineHeights } from '../theme'
+
+const questionCardStyleValues = {
+  hoverShift: 'translateX(0.5rem)',
+}
 
 const CivilPursuitQuestion = props => {
   const {
@@ -59,17 +64,17 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     justifyContent: 'space-between',
     padding: '1.5rem 2rem',
     border: '0.125rem solid #E5E5E5',
-    borderRadius: '1rem',
+    borderRadius: borderRadii.large,
     textDecoration: 'none',
     transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease',
     cursor: 'pointer',
     minHeight: '4.5rem',
-    gap: '1.5rem',
+    gap: spacing.medium,
     boxShadow: '0 0.1875rem 0 rgba(0, 0, 0, 0.2), 0 0.625rem 1.125rem rgba(0, 0, 0, 0.2), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.12)',
     position: 'relative',
     '&:hover': {
       borderColor: theme.colors?.encivYellow,
-      transform: 'translateX(0.5rem)',
+      transform: questionCardStyleValues.hoverShift,
       boxShadow: '0 0.25rem 0 rgba(0, 0, 0, 0.3), 0 0.875rem 1.5rem rgba(0, 0, 0, 0.28), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16)',
     },
     '&:focus': {
@@ -81,20 +86,20 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       boxShadow: '0 0.0625rem 0 rgba(0, 0, 0, 0.22), 0 0.1875rem 0.375rem rgba(0, 0, 0, 0.2)',
     },
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
-      padding: '1.25rem 1.5rem',
+      padding: padding.cardCompact,
       minHeight: '4rem',
     },
   },
   subject: {
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.375rem',
-    fontWeight: 500,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.lead,
+    fontWeight: fontWeights.medium,
     lineHeight: '1.75rem',
     flex: 1,
     textAlign: 'left',
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
-      fontSize: '1.125rem',
-      lineHeight: '1.5rem',
+      fontSize: fontSizes.bodyLarge,
+      lineHeight: lineHeights.textSmall,
     },
   },
   questionIcon: {
@@ -111,22 +116,22 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     borderRadius: '999px',
     backgroundColor: theme.colors?.encivYellow || '#FFC315',
     color: theme.colors.darkModeGray,
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontSize: '0.6875rem',
-    fontWeight: 600,
-    lineHeight: 1.2,
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.compact,
     whiteSpace: 'nowrap',
     pointerEvents: 'none',
   },
   chevron: {
-    fontSize: '2.5rem',
+    fontSize: fontSizes.headingMedium,
     fontWeight: 200,
     lineHeight: 1,
     transition: 'transform 0.3s ease',
     flexShrink: 0,
     userSelect: 'none',
     '$civilPursuitQuestion:hover &': {
-      transform: 'translateX(0.5rem)',
+      transform: questionCardStyleValues.hoverShift,
       color: theme.colors?.encivYellow,
     },
   },

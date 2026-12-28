@@ -6,7 +6,22 @@
  */
 import React from 'react'
 import { createUseStyles } from 'react-jss'
-import { breakpoints } from '../theme'
+import {
+  breakpoints,
+  colors,
+  spacing,
+  contentWidths,
+  padding,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  borderRadii,
+} from '../theme'
+
+const notFoundStyleValues = {
+  linkFocusOutline: `0.1875rem solid ${colors.warmText}`,
+  linkFocusOffset: '0.1875rem',
+}
 
 /** ## NothingHere()
  * Offers links to Home and Articles so visitors can continue browsing.
@@ -53,24 +68,24 @@ const useStyles = createUseStyles({
     flex: '1 0 auto',
     display: 'flex',
     alignItems: 'center',
-    backgroundColor: '#fafaf9',
-    borderTop: '1px solid #e6e1d9',
+    backgroundColor: colors.sectionBackground,
+    borderTop: `1px solid ${colors.subtleBorder}`,
   },
   notFound: {
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
     alignItems: 'center',
-    gap: '4rem',
+    gap: spacing.extraWide,
     width: 'calc(100% - 3rem)',
-    maxWidth: '80rem',
+    maxWidth: contentWidths.wide,
     margin: '0 auto',
     padding: '4.5rem 0 5rem',
     boxSizing: 'border-box',
     [`@media (max-width: ${breakpoints.tablet})`]: {
       gridTemplateColumns: '1fr',
-      gap: '2.5rem',
+      gap: spacing.extraLarge,
       width: 'calc(100% - 2rem)',
-      padding: '3rem 0 4rem',
+      padding: padding.sectionCompact,
     },
   },
   copy: {
@@ -79,11 +94,11 @@ const useStyles = createUseStyles({
   eyebrow: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.75rem',
+    gap: spacing.compact,
     margin: 0,
-    color: '#80664a',
-    fontSize: '0.875rem',
-    fontWeight: 700,
+    color: colors.warmText,
+    fontSize: fontSizes.caption,
+    fontWeight: fontWeights.bold,
     textTransform: 'uppercase',
   },
   eyebrowRule: {
@@ -95,49 +110,49 @@ const useStyles = createUseStyles({
   description: {
     maxWidth: '35rem',
     margin: '1.5rem 0 0',
-    color: '#5d5d5c',
-    fontSize: '1.25rem',
-    lineHeight: 1.6,
+    color: colors.mutedText,
+    fontSize: fontSizes.bodyExtraLarge,
+    lineHeight: lineHeights.relaxed,
   },
   actions: {
     display: 'flex',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: '1.5rem',
-    marginTop: '2rem',
+    gap: spacing.medium,
+    marginTop: spacing.large,
   },
   primaryLink: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: '3.25rem',
-    padding: '0.75rem 1.25rem',
+    padding: padding.controlWide,
     boxSizing: 'border-box',
     borderRadius: '0.375rem',
-    backgroundColor: '#ffc315',
-    color: '#343433',
-    fontSize: '1rem',
-    fontWeight: 700,
+    backgroundColor: colors.actionYellow,
+    color: colors.bodyText,
+    fontSize: fontSizes.body,
+    fontWeight: fontWeights.bold,
     textDecoration: 'none',
     '&:hover': {
       backgroundColor: '#ffd34f',
     },
     '&:focus-visible': {
-      outline: '0.1875rem solid #80664a',
-      outlineOffset: '0.1875rem',
+      outline: notFoundStyleValues.linkFocusOutline,
+      outlineOffset: notFoundStyleValues.linkFocusOffset,
     },
   },
   secondaryLink: {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '0.5rem',
-    color: '#343433',
-    fontWeight: 600,
+    gap: spacing.extraSmall,
+    color: colors.bodyText,
+    fontWeight: fontWeights.semibold,
     textDecoration: 'underline',
     textUnderlineOffset: '0.25rem',
     '&:focus-visible': {
-      outline: '0.1875rem solid #80664a',
-      outlineOffset: '0.1875rem',
+      outline: notFoundStyleValues.linkFocusOutline,
+      outlineOffset: notFoundStyleValues.linkFocusOffset,
     },
   },
   visual: {
@@ -148,15 +163,15 @@ const useStyles = createUseStyles({
       aspectRatio: '5 / 4',
       objectFit: 'cover',
       objectPosition: 'center 68%',
-      borderRadius: '1.5rem',
-      border: '1px solid #e6e1d9',
+      borderRadius: borderRadii.extraLarge,
+      border: `1px solid ${colors.subtleBorder}`,
       boxSizing: 'border-box',
     },
     '& figcaption': {
-      marginTop: '0.75rem',
-      color: '#80664a',
-      fontSize: '0.875rem',
-      lineHeight: 1.4,
+      marginTop: spacing.compact,
+      color: colors.warmText,
+      fontSize: fontSizes.caption,
+      lineHeight: lineHeights.standard,
     },
   },
 })

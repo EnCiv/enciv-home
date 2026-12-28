@@ -3,8 +3,22 @@ import React, { useId, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import TextareaAutosize from 'react-textarea-autosize'
 import cx from 'classnames'
-import { breakpoints } from '../theme'
+import {
+  breakpoints,
+  typography,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  borderRadii,
+  colors,
+  padding,
+  spacing,
+} from '../theme'
 import { Components } from 'civil-pursuit'
+
+const questionFormStyleValues = {
+  fieldGap: '0.875rem',
+}
 const Submit = Components.ModifierButton
 
 const placeholderMessage = 'Ask away...'
@@ -86,19 +100,19 @@ const useStyles = createUseStyles(theme => ({
     flexDirection: 'column',
     width: '100%',
     maxWidth: breakpoints.tablet,
-    gap: '0.875rem',
+    gap: questionFormStyleValues.fieldGap,
     margin: '2rem auto 0',
-    paddingTop: '1.5rem',
+    paddingTop: spacing.medium,
     borderTop: '1px solid rgba(64, 54, 46, 0.18)',
     boxSizing: 'border-box',
   },
   heading: props => ({
     margin: 0,
     color: props.mode === 'dark' ? '#fff' : theme.colors.textBrown,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '2rem',
-    fontWeight: 400,
-    lineHeight: 1.2,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.headingSmall,
+    fontWeight: fontWeights.regular,
+    lineHeight: lineHeights.compact,
   }),
   field: {
     display: 'block',
@@ -106,12 +120,12 @@ const useStyles = createUseStyles(theme => ({
     minWidth: 0,
     boxSizing: 'border-box',
     border: '1px solid rgba(64, 54, 46, 0.2)',
-    borderRadius: '0.5rem',
+    borderRadius: borderRadii.medium,
     padding: '0.875rem 1rem',
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1rem',
-    lineHeight: 1.5,
-    fontWeight: 400,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.body,
+    lineHeight: lineHeights.body,
+    fontWeight: fontWeights.regular,
     resize: 'none',
     overflow: 'hidden',
     transition: 'border-color 180ms ease, box-shadow 180ms ease',
@@ -125,7 +139,7 @@ const useStyles = createUseStyles(theme => ({
     },
   },
   emailField: {
-    fontSize: '0.9375rem',
+    fontSize: fontSizes.smallText,
   },
   followUp: {
     display: 'grid',
@@ -142,12 +156,12 @@ const useStyles = createUseStyles(theme => ({
   followUpInner: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.875rem',
+    gap: questionFormStyleValues.fieldGap,
     minHeight: 0,
     overflow: 'hidden',
   },
   lightField: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
     color: theme.colors.darkModeGray,
     '&::placeholder': {
       color: theme.colors.darkModeGray,
@@ -168,9 +182,9 @@ const useStyles = createUseStyles(theme => ({
     color: theme.colors.darkModeGray,
     backgroundColor: theme.colors.encivYellow,
     borderRadius: '1.75rem',
-    fontSize: '1rem',
-    fontWeight: 700,
-    padding: '0.75rem 1.25rem',
+    fontSize: fontSizes.body,
+    fontWeight: fontWeights.bold,
+    padding: padding.controlWide,
     marginTop: '0.25rem',
     '&:hover, &.hover': {
       textDecoration: 'none',
@@ -191,16 +205,16 @@ const useStyles = createUseStyles(theme => ({
   success: props => ({
     margin: 0,
     color: props.mode === 'dark' ? '#fff' : theme.colors.textBrown,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1rem',
-    lineHeight: 1.5,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.body,
+    lineHeight: lineHeights.body,
   }),
   response: props => ({
     margin: 0,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '0.9375rem',
-    lineHeight: 1.5,
-    color: props.mode === 'dark' ? '#ffb4a9' : '#9b3328',
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.smallText,
+    lineHeight: lineHeights.body,
+    color: props.mode === 'dark' ? colors.errorTextOnDark : colors.errorTextOnLight,
   }),
   dark: {
     backgroundColor: theme.colors.darkModeGray,
@@ -212,8 +226,8 @@ const useStyles = createUseStyles(theme => ({
   },
   [`@media (max-width: ${breakpoints.tablet})`]: {
     container: {
-      marginTop: '1.5rem',
-      paddingTop: '1rem',
+      marginTop: spacing.medium,
+      paddingTop: spacing.small,
     },
     heading: {
       fontSize: '1.625rem',

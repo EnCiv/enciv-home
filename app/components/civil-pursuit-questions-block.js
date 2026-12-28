@@ -2,12 +2,33 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
-import { breakpoints } from '../theme'
+import {
+  breakpoints,
+  sharedRevealImageStyles,
+  typography,
+  contentCopyStyles,
+  fontSizes,
+  padding,
+  spacing,
+  fontWeights,
+  lineHeights,
+  contentWidths,
+} from '../theme'
 import Block from './block'
 import CivilPursuitQuestion from './civil-pursuit-question'
 import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes } from './animated-heading'
 
 const GET_ERROR_MSG = 'Nothing available at this time'
+const deliberationStyleValues = {
+  homepageTextColor: '#4A463F',
+}
+
+const questionStatusStyles = {
+  textAlign: 'center',
+  fontSize: fontSizes.bodyExtraLarge,
+  fontFamily: typography.fontFamily,
+  padding: padding.cardRoomy,
+}
 
 export default function CivilPursuitQuestionsBlock(props) {
   const {
@@ -131,20 +152,20 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   civilPursuitQuestionsBlock: props => ({
     display: 'flex',
     flexDirection: 'column',
-    gap: '1.5rem',
+    gap: spacing.medium,
     width: '100%',
     boxSizing: 'border-box',
     textAlign: 'center',
     ...(props.variant === 'homepage'
       ? {
           textAlign: 'left',
-          paddingTop: '2rem',
+          paddingTop: spacing.large,
           opacity: props.isVisible ? 1 : 0,
           transform: props.isVisible ? 'translateY(0)' : 'translateY(1.5rem)',
           transition: 'opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1)',
           [`@media (max-width: ${breakpoints.tablet})`]: {
-            paddingLeft: '0.5rem',
-            paddingRight: '0.5rem',
+            paddingLeft: spacing.extraSmall,
+            paddingRight: spacing.extraSmall,
           },
           '@media (prefers-reduced-motion: reduce)': {
             opacity: 1,
@@ -155,67 +176,27 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       : {}),
   }),
   homepageImageFrame: {
-    position: 'relative',
-    overflow: 'hidden',
+    ...sharedRevealImageStyles.imageFrame,
     width: '100%',
     aspectRatio: '16 / 9',
-    opacity: 0,
-    transform: 'translateY(1.5rem)',
-    transition: 'opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1)',
-    '&::after': {
-      content: '""',
-      position: 'absolute',
-      inset: 0,
-      pointerEvents: 'none',
-      boxShadow: 'inset 0 0 0.75rem rgba(0, 0, 0, 0.12)',
-      transition: 'box-shadow 350ms ease',
-    },
-    '&:hover img, &:focus-within img': {
-      transform: 'scale(1.06)',
-    },
-    '&:hover::after, &:focus-within::after': {
-      boxShadow: 'inset 0 0 1.5rem rgba(0, 0, 0, 0.24)',
-    },
-    '@media (prefers-reduced-motion: reduce)': {
-      opacity: 1,
-      transform: 'none',
-      transition: 'none',
-      '& img, &:hover img, &:focus-within img': {
-        transform: 'none',
-        transition: 'none',
-      },
-      '&::after': {
-        transition: 'none',
-      },
-    },
   },
-  homepageImageVisible: {
-    opacity: 1,
-    transform: 'translateY(0)',
-  },
-  homepageImage: {
-    display: 'block',
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    transition: 'transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1)',
-  },
+  homepageImageVisible: sharedRevealImageStyles.visible,
+  homepageImage: sharedRevealImageStyles.image,
   subject: props => ({
-    fontSize: '3rem',
-    fontFamily: 'Inter, sans-serif',
+    fontSize: fontSizes.headingLarge,
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontWeight: 700,
-    lineHeight: '3.6875rem',
+    fontWeight: fontWeights.bold,
+    lineHeight: lineHeights.title,
     marginTop: 0,
-    marginBottom: '1rem',
+    marginBottom: spacing.small,
     ...(props.variant === 'homepage'
       ? {
-          color: '#4A463F',
+          color: deliberationStyleValues.homepageTextColor,
           textAlign: 'center',
-          fontSize: '3.4375rem',
-          fontWeight: 400,
-          lineHeight: 1.1,
-          marginBottom: '1rem',
+          fontSize: fontSizes.display,
+          fontWeight: fontWeights.regular,
+          lineHeight: lineHeights.tight,
           ...getAnimatedHeadingStyles({
             isVisible: props.isVisible,
             duration: props.subjectRevealDuration,
@@ -229,29 +210,23 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     ...(props.variant === 'homepage'
       ? {
           [`@media (max-width: ${breakpoints.tablet})`]: {
-            fontSize: '2.5rem',
-            marginBottom: '2rem',
+            fontSize: fontSizes.headingMedium,
+            marginBottom: spacing.large,
           },
         }
       : {}),
   }),
   description: props => ({
-    fontFamily: 'Inter',
-    fontStyle: 'normal',
-    fontWeight: 400,
-    fontSize: '1.5rem',
-    lineHeight: '2.25rem',
-    leadingTrim: 'both',
-    textEdge: 'cap',
+    ...contentCopyStyles,
     textAlign: 'left',
     whiteSpace: 'pre-line',
-    marginBottom: '2rem',
+    marginBottom: spacing.large,
     ...(props.variant === 'homepage'
       ? {
-          color: '#4A463F',
-          fontSize: '1.375rem',
-          lineHeight: 1.6,
-          maxWidth: '72.8rem',
+          color: deliberationStyleValues.homepageTextColor,
+          fontSize: fontSizes.lead,
+          lineHeight: lineHeights.relaxed,
+          maxWidth: contentWidths.standard,
           margin: '0 0 1rem',
         }
       : {}),
@@ -259,17 +234,9 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   question: {
     // Additional styling for individual questions within the block if needed
   },
-  loading: {
-    textAlign: 'center',
-    fontSize: '1.25rem',
-    fontFamily: 'Inter, sans-serif',
-    padding: '2rem',
-  },
+  loading: questionStatusStyles,
   empty: {
-    textAlign: 'center',
-    fontSize: '1.25rem',
-    fontFamily: 'Inter, sans-serif',
-    padding: '2rem',
+    ...questionStatusStyles,
     fontStyle: 'italic',
   },
   ...titleRevealKeyframes,

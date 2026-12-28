@@ -3,6 +3,7 @@
 import React from 'react'
 import { createUseStyles } from 'react-jss'
 import ActionButton from './action-button'
+import { typography, fontWeights, fontSizes, lineHeights, spacing } from '../theme'
 
 const VideoBlock = ({
   className = '',
@@ -57,21 +58,21 @@ export default VideoBlock
 const useStyles = createUseStyles(theme => ({
   videoBlock: {
     textAlign: 'center',
-    paddingTop: '3rem',
-    paddingBottom: '4rem',
+    paddingTop: spacing.wide,
+    paddingBottom: spacing.extraWide,
     backgroundColor: ({ mode }) => (mode === 'dark' ? theme.colors.darkModeGray : 'white'),
   },
   subject: {
     color: ({ mode }) => (mode === 'dark' ? '#FFFFFF' : '#000'),
     padding: '0.625rem',
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontWeight: 700,
-    fontSize: '3rem',
-    lineHeight: '3.6875rem',
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.headingLarge,
+    lineHeight: lineHeights.title,
     textAlign: 'center',
-    marginLeft: '2rem',
-    marginRight: '2rem',
+    marginLeft: spacing.large,
+    marginRight: spacing.large,
     marginTop: 0,
   },
   videoContainer: {
@@ -79,7 +80,7 @@ const useStyles = createUseStyles(theme => ({
     maxWidth: theme.maxPanelWidth,
     marginLeft: 'auto',
     marginRight: 'auto',
-    marginTop: '2.5rem',
+    marginTop: spacing.extraLarge,
   },
   iframe: {
     position: 'relative',
@@ -96,7 +97,7 @@ const useStyles = createUseStyles(theme => ({
     aspectRatio: ({ aspectRatio }) => aspectRatio,
   },
   action: {
-    marginTop: '4rem',
+    marginTop: spacing.extraWide,
   },
   dark: {
     backgroundColor: theme.colors.darkModeGray,

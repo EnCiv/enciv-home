@@ -1,6 +1,7 @@
 import React from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
+import { fontSizes } from '../theme'
 
 export default function CloseX(props) {
   const { title = 'close this', className, tabIndex = 0, ...otherProps } = props
@@ -22,7 +23,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     paddingTop: '.25rem',
     cursor: 'pointer',
     top: 0,
-    fontSize: '1.5rem',
+    fontSize: fontSizes.emphasis,
     right: 0,
     '&:hover': {
       fontWeight: '900',

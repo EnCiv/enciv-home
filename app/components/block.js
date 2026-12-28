@@ -1,6 +1,7 @@
 import React from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
+import { padding, colors } from '../theme'
 
 // renders children within a div that spans the width of the viewport
 // the background color of the div is defined by mode
@@ -23,7 +24,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     width: '100%',
     padding: '4rem 2rem',
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
-      padding: '2rem 1rem',
+      padding: padding.sectionMobileCompact,
     },
   },
   inner: {
@@ -36,7 +37,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     color: 'white',
   },
   light: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: colors.lightGraySurface,
     color: theme.colors.darkModeGray,
   },
 }))

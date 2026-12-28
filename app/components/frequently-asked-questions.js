@@ -2,7 +2,18 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
-import { breakpoints } from '../theme'
+import {
+  breakpoints,
+  padding,
+  typography,
+  colors,
+  contentWidths,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  borderRadii,
+  spacing,
+} from '../theme'
 import HaveAQuestion from './have-a-question'
 
 export default function FrequentlyAskedQuestions(props) {
@@ -87,33 +98,33 @@ export default function FrequentlyAskedQuestions(props) {
 
 const useStyles = createUseStyles(theme => ({
   faq: {
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
     padding: '6rem 2rem 7rem',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '4rem 1.5rem 5rem',
+      padding: padding.pageSectionMobile,
     },
   },
   wrapper: {
-    maxWidth: '72.8rem',
+    maxWidth: contentWidths.standard,
     margin: '0 auto',
   },
   innerWrapper: {
     width: '100%',
   },
   headerStyle: props => ({
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     textAlign: 'center',
     color: props.mode === 'dark' ? '#fff' : theme.colors.textBrown,
-    fontSize: '3.4375rem',
-    fontWeight: 400,
-    lineHeight: 1.1,
+    fontSize: fontSizes.display,
+    fontWeight: fontWeights.regular,
+    lineHeight: lineHeights.tight,
     margin: '0 0 3.5rem',
     opacity: props.isVisible ? 1 : 0,
     transition: 'opacity 650ms ease',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      fontSize: '2.5rem',
-      marginBottom: '2.5rem',
+      fontSize: fontSizes.headingMedium,
+      marginBottom: spacing.extraLarge,
     },
     '@media (prefers-reduced-motion: reduce)': {
       opacity: 1,
@@ -121,17 +132,17 @@ const useStyles = createUseStyles(theme => ({
     },
   }),
   answerStyle: {
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     whiteSpace: 'pre-wrap',
-    fontWeight: 400,
-    fontSize: '1.125rem',
+    fontWeight: fontWeights.regular,
+    fontSize: fontSizes.bodyLarge,
     lineHeight: 1.7,
     margin: 0,
   },
   questionWrapper: props => ({
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
     border: '1px solid rgba(64, 54, 46, 0.12)',
-    borderRadius: '0.5rem',
+    borderRadius: borderRadii.medium,
     boxShadow: '0 0.1875rem 0 rgba(42, 34, 27, 0.12), 0 0.625rem 1.25rem rgba(42, 34, 27, 0.14), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.8)',
     marginBottom: '0.875rem',
     overflow: 'hidden',
@@ -158,8 +169,8 @@ const useStyles = createUseStyles(theme => ({
     width: '100%',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: '1rem',
-    padding: '1.375rem 1.5rem',
+    gap: spacing.small,
+    padding: padding.row,
     border: 0,
     background: 'transparent',
     color: theme.colors.textBrown,
@@ -170,20 +181,20 @@ const useStyles = createUseStyles(theme => ({
       outlineOffset: '-0.25rem',
     },
     '&:hover $questionStyle': {
-      color: '#9a6412',
+      color: colors.linkHover,
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '1.125rem 1rem',
+      padding: padding.rowMobile,
     },
   },
   questionStyle: {
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.5rem',
-    fontWeight: 500,
-    lineHeight: 1.3,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.emphasis,
+    fontWeight: fontWeights.medium,
+    lineHeight: lineHeights.snug,
     transition: 'color 200ms ease',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      fontSize: '1.25rem',
+      fontSize: fontSizes.bodyExtraLarge,
     },
   },
   toggleIcon: {
@@ -195,10 +206,10 @@ const useStyles = createUseStyles(theme => ({
     borderRadius: '50%',
     backgroundColor: theme.colors.encivYellow,
     color: theme.colors.darkModeGray,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.5rem',
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.emphasis,
     lineHeight: 1,
-    fontWeight: 400,
+    fontWeight: fontWeights.regular,
   },
   answerPanel: {
     display: 'grid',
@@ -215,11 +226,11 @@ const useStyles = createUseStyles(theme => ({
     overflow: 'hidden',
     padding: '0 1.5rem',
     '$answerOpen &': {
-      paddingBottom: '1.5rem',
+      paddingBottom: spacing.medium,
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      paddingLeft: '1rem',
-      paddingRight: '1rem',
+      paddingLeft: spacing.small,
+      paddingRight: spacing.small,
     },
   },
   dark: {
@@ -227,7 +238,7 @@ const useStyles = createUseStyles(theme => ({
     color: 'white',
   },
   light: {
-    backgroundColor: '#f2f0ed',
+    backgroundColor: colors.mutedSurface,
     color: theme.colors.darkModeGray,
   },
   '@media (prefers-reduced-motion: reduce)': {

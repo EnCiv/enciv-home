@@ -7,8 +7,28 @@ import React, { useEffect, useId, useRef, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import cx from 'classnames'
 import ActionButton from './action-button'
-import { breakpoints } from '../theme'
-import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes, useRevealOnView } from './animated-heading'
+import {
+  breakpoints,
+  colors,
+  spacing,
+  padding,
+  typography,
+  headingRevealStyles,
+  sharedRevealImageStyles,
+  accentDividerStyles,
+  contentWidths,
+  fontSizes,
+  borderRadii,
+  lineHeights,
+  fontWeights,
+} from '../theme'
+import { getRevealTiming, useRevealOnView } from './animated-heading'
+
+const homeStyleValues = {
+  copyParagraphMargin: '0 0 1.5rem',
+  outerCircleOpacity: '0.1',
+  middleCircleStrokeWidth: '3.48084',
+}
 
 /** ## AnimatedHeading(props)
  * Reveals section headings as visitors scroll through a Home page.
@@ -76,13 +96,13 @@ export function HomeMissionBlock({ title, paragraphs, actionText, titleId }) {
       <div className={classes.missionInner}>
         <div className={classes.missionArtwork} aria-hidden="true">
           <svg className={classes.missionCircles} width="365" height="365" viewBox="0 0 365 365" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle opacity="0.1" cx="182.5" cy="182.5" r="181.34" fill="#FF9114" strokeWidth="2.32056" stroke="#FF9114" />
-            <circle opacity="0.1" cx="183" cy="182.625" r="136.13" fill="#FF9114" strokeWidth="1.74042" stroke="#FF9114" />
-            <circle opacity="0.2" cx="183" cy="182.63" r="107.169" fill="#FF9114" strokeWidth="2.61063" stroke="#FF9114" />
-            <circle opacity="0.3" cx="183.375" cy="182.997" r="80.8349" fill="#FF9114" strokeWidth="3.48084" stroke="#FF9114" />
-            <circle opacity="0.5" cx="183" cy="182.624" r="57.1884" fill="#FF9114" strokeWidth="3.48084" stroke="#FF9114" />
-            <circle opacity="0.6" cx="183.375" cy="182.999" r="39.8628" fill="#FF9114" strokeWidth="4.35105" stroke="#FF9114" />
-            <circle opacity="0.7" cx="183.375" cy="183" r="22.9127" fill="#FF9114" strokeWidth="5.22125" stroke="#FF9114" />
+            <circle opacity={homeStyleValues.outerCircleOpacity} cx="182.5" cy="182.5" r="181.34" fill={colors.accent} strokeWidth="2.32056" stroke={colors.accent} />
+            <circle opacity={homeStyleValues.outerCircleOpacity} cx="183" cy="182.625" r="136.13" fill={colors.accent} strokeWidth="1.74042" stroke={colors.accent} />
+            <circle opacity="0.2" cx="183" cy="182.63" r="107.169" fill={colors.accent} strokeWidth="2.61063" stroke={colors.accent} />
+            <circle opacity="0.3" cx="183.375" cy="182.997" r="80.8349" fill={colors.accent} strokeWidth={homeStyleValues.middleCircleStrokeWidth} stroke={colors.accent} />
+            <circle opacity="0.5" cx="183" cy="182.624" r="57.1884" fill={colors.accent} strokeWidth={homeStyleValues.middleCircleStrokeWidth} stroke={colors.accent} />
+            <circle opacity="0.6" cx="183.375" cy="182.999" r="39.8628" fill={colors.accent} strokeWidth="4.35105" stroke={colors.accent} />
+            <circle opacity="0.7" cx="183.375" cy="183" r="22.9127" fill={colors.accent} strokeWidth="5.22125" stroke={colors.accent} />
           </svg>
         </div>
         <div className={classes.missionCopy}>
@@ -143,23 +163,23 @@ export function HomeConcernsBlock({ title, concerns, feature, titleId }) {
 const useStyles = createUseStyles({
   mission: {
     padding: '9rem 2rem',
-    backgroundColor: '#fff',
-    borderTop: '1px solid #e6e1d9',
+    backgroundColor: colors.white,
+    borderTop: `1px solid ${colors.subtleBorder}`,
     [`@media (max-width: ${breakpoints.tablet})`]: {
       padding: '5rem 1.5rem',
     },
   },
   missionInner: {
-    maxWidth: '72.8rem',
+    maxWidth: contentWidths.standard,
     minHeight: '22.8rem',
     margin: '0 auto',
     display: 'grid',
     gridTemplateColumns: 'minmax(18rem, 0.9fr) minmax(0, 1fr)',
-    gap: '3rem',
+    gap: spacing.wide,
     alignItems: 'center',
     [`@media (max-width: ${breakpoints.tablet})`]: {
       gridTemplateColumns: '1fr',
-      gap: '2.5rem',
+      gap: spacing.extraLarge,
     },
   },
   missionArtwork: {
@@ -197,46 +217,46 @@ const useStyles = createUseStyles({
     },
   },
   missionCopy: {
-    color: '#80664a',
+    color: colors.warmText,
     textAlign: 'center',
-    fontSize: '1.5rem',
-    lineHeight: 1.5,
+    fontSize: fontSizes.emphasis,
+    lineHeight: lineHeights.body,
     '& p': {
-      margin: '0 0 1.5rem',
+      margin: homeStyleValues.copyParagraphMargin,
     },
     '& p:last-of-type': {
       marginBottom: 0,
     },
     '& > button': {
-      marginTop: '2rem',
+      marginTop: spacing.large,
     },
   },
   missionTitle: {
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '3.4375rem',
-    lineHeight: 1.1,
-    fontWeight: 400,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.display,
+    lineHeight: lineHeights.tight,
+    fontWeight: fontWeights.regular,
     margin: '0 0 2rem',
   },
   speakSection: {
-    backgroundColor: '#fafaf9',
-    padding: '5.25rem 2rem 8rem',
-    borderTop: '1px solid #e6e1d9',
+    backgroundColor: colors.sectionBackground,
+    padding: padding.pageSection,
+    borderTop: `1px solid ${colors.subtleBorder}`,
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '4rem 1.5rem 5rem',
+      padding: padding.pageSectionMobile,
     },
   },
   speakTitle: {
-    color: '#80664a',
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '3.4375rem',
-    lineHeight: 1.1,
-    fontWeight: 400,
+    color: colors.warmText,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.display,
+    lineHeight: lineHeights.tight,
+    fontWeight: fontWeights.regular,
     textAlign: 'center',
     margin: '0 auto 5.5rem',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      fontSize: '2.5rem',
-      marginBottom: '3rem',
+      fontSize: fontSizes.headingMedium,
+      marginBottom: spacing.wide,
     },
   },
   concerns: {
@@ -244,26 +264,26 @@ const useStyles = createUseStyles({
     margin: '0 auto',
     display: 'grid',
     gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-    gap: '2rem',
+    gap: spacing.large,
     [`@media (max-width: 64rem)`]: {
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-      gap: '1.5rem',
+      gap: spacing.medium,
     },
     [`@media (max-width: 36rem)`]: {
       gridTemplateColumns: '1fr',
     },
   },
   concern: {
-    color: '#80664a',
-    fontSize: '1.375rem',
-    lineHeight: 1.5,
+    color: colors.warmText,
+    fontSize: fontSizes.lead,
+    lineHeight: lineHeights.body,
     textAlign: 'left',
     '& p': {
       minHeight: '11.5rem',
       margin: '1.75rem 0 0',
       [`@media (max-width: 36rem)`]: {
         minHeight: 0,
-        marginTop: '1.25rem',
+        marginTop: spacing.standard,
       },
     },
   },
@@ -271,35 +291,33 @@ const useStyles = createUseStyles({
     display: 'block',
     width: '100%',
     aspectRatio: '252 / 232',
-    borderRadius: '1.5rem',
-    backgroundColor: '#f2f0ed',
-    border: '1px solid #e6e1d9',
+    borderRadius: borderRadii.extraLarge,
+    backgroundColor: colors.mutedSurface,
+    border: `1px solid ${colors.subtleBorder}`,
     boxSizing: 'border-box',
   },
   concernRule: {
-    width: '1.25rem',
-    height: '0.125rem',
-    backgroundColor: '#FF9114',
-    marginTop: '1rem',
+    ...accentDividerStyles,
+    marginTop: spacing.small,
   },
   rule: {
     width: 'min(100%, 64.5rem)',
     height: '1px',
-    backgroundColor: '#c9b99f',
+    backgroundColor: colors.warmBorder,
     margin: '2rem auto 5rem',
     [`@media (max-width: ${breakpoints.tablet})`]: {
       margin: '2rem auto 3rem',
     },
   },
   feature: {
-    maxWidth: '80rem',
+    maxWidth: contentWidths.wide,
     margin: '0 auto',
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
     alignItems: 'center',
     [`@media (max-width: ${breakpoints.tablet})`]: {
       gridTemplateColumns: '1fr',
-      gap: '2rem',
+      gap: spacing.large,
     },
   },
   featureImage: {
@@ -307,45 +325,43 @@ const useStyles = createUseStyles({
     width: '100%',
     aspectRatio: '635 / 730',
     borderRadius: '2.25rem',
-    backgroundColor: '#f2f0ed',
-    border: '1px solid #e6e1d9',
+    backgroundColor: colors.mutedSurface,
+    border: `1px solid ${colors.subtleBorder}`,
     boxSizing: 'border-box',
   },
   featureCopy: {
     padding: '2rem 0 2rem 3rem',
-    color: '#80664a',
+    color: colors.warmText,
     textAlign: 'left',
     [`@media (max-width: ${breakpoints.tablet})`]: {
       padding: 0,
     },
     '& > a, & > button': {
-      marginTop: '3rem',
+      marginTop: spacing.wide,
     },
   },
   featureTitle: {
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '2.625rem',
-    lineHeight: 1.15,
-    fontWeight: 400,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.heading,
+    lineHeight: lineHeights.heading,
+    fontWeight: fontWeights.regular,
     margin: 0,
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      fontSize: '2.125rem',
+      fontSize: fontSizes.headingCompact,
     },
   },
   shortRule: {
-    width: '1.25rem',
-    height: '0.125rem',
-    backgroundColor: '#FF9114',
+    ...accentDividerStyles,
     margin: '2.5rem 0',
   },
   featureDescription: {
-    fontSize: '1.375rem',
-    lineHeight: 1.6,
+    fontSize: fontSizes.lead,
+    lineHeight: lineHeights.relaxed,
     '& p': {
-      margin: '0 0 1.5rem',
+      margin: homeStyleValues.copyParagraphMargin,
     },
     '& p:first-child': {
-      fontWeight: 600,
+      fontWeight: fontWeights.semibold,
     },
     '& p:last-child': {
       marginBottom: 0,
@@ -357,54 +373,6 @@ const useStyles = createUseStyles({
   },
 })
 
-const useAnimatedHeadingStyles = createUseStyles({
-  heading: props => getAnimatedHeadingStyles(props),
-  ...titleRevealKeyframes,
-})
+const useAnimatedHeadingStyles = createUseStyles(headingRevealStyles)
 
-const useRevealImageStyles = createUseStyles({
-  imageFrame: {
-    position: 'relative',
-    overflow: 'hidden',
-    opacity: 0,
-    transform: 'translateY(1.5rem)',
-    transition: 'opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1)',
-    '&::after': {
-      content: '""',
-      position: 'absolute',
-      inset: 0,
-      pointerEvents: 'none',
-      boxShadow: 'inset 0 0 0.75rem rgba(0, 0, 0, 0.12)',
-      transition: 'box-shadow 350ms ease',
-    },
-    '&:hover img, &:focus-within img': {
-      transform: 'scale(1.06)',
-    },
-    '&:hover::after, &:focus-within::after': {
-      boxShadow: 'inset 0 0 1.5rem rgba(0, 0, 0, 0.24)',
-    },
-    '@media (prefers-reduced-motion: reduce)': {
-      opacity: 1,
-      transform: 'none',
-      transition: 'none',
-      '& img, &:hover img, &:focus-within img': {
-        transform: 'none',
-        transition: 'none',
-      },
-      '&::after': {
-        transition: 'none',
-      },
-    },
-  },
-  visible: {
-    opacity: 1,
-    transform: 'translateY(0)',
-  },
-  image: {
-    display: 'block',
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    transition: 'transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1)',
-  },
-})
+const useRevealImageStyles = createUseStyles(sharedRevealImageStyles)

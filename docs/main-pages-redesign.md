@@ -60,12 +60,15 @@ blocks; the active mission and concern content lives in their configured blocks.
   implement their own reveals; their behavior should be checked separately.
 - Article previews extract text and suppress the embedded signup form to keep
   a card preview distinct from the full interactive article.
-- [`app/theme.js`](../app/theme.js) holds local typography, breakpoint, and
-  heading-motion values. The application and Storybook also use the
-  `civil-pursuit` theme; many component-specific visual values remain local.
-  This branch does not yet satisfy the draft guideline requiring all visual
-  values in the theme, and the intended consolidation or exceptions need
-  review rather than an invented rationale.
+- [`app/theme.js`](../app/theme.js) groups reusable colors, spacing, padding,
+  type sizes, weights, line heights, breakpoints, motion, and shared effects
+  with notes on their purpose and callers. Identical values can use a general
+  theme name across components. Component-specific rules remain local.
+  Repeated values serving the same local purpose are grouped in descriptive
+  per-file objects; unrelated values and common CSS keywords need not be coupled.
+  Status colors include the existing signup and question-form variants; their
+  different colors are intentional and should not be merged without design review.
+  The application and Storybook also use the separate `civil-pursuit` theme.
 - [`HeroBlock`](../app/components/hero-block.js) has a homepage variant and
   several presentation controls used by other pages. These retain the current
   interfaces; whether the styling options should instead be grouped into
@@ -101,7 +104,6 @@ on manual or automated accessibility verification before review.
   changes from the previous site, especially homepage content and ordering.
 - Confirm product naming, the trust-logo approvals, and the temporary
   `civil-pursuit` pin.
-- Identify which visual values and component interfaces should be brought
-  into alignment with the coding guidelines, and document accepted exceptions.
+- Review component presentation interfaces against the coding guidelines.
 - Verify real deliberation data, signup integration, navigation, responsive
   layouts, and accessibility independently of the mocked Storybook stories.

@@ -9,6 +9,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { headingMotion } from '../theme'
+export { getAnimatedHeadingStyles, titleRevealKeyframes } from '../theme'
 
 /** ## useRevealOnView(threshold)
  * Tells a component when its attached element enters the screen. Page
@@ -63,38 +64,4 @@ export function getRevealTiming(text) {
     Math.max(headingMotion.minTypeDuration, steps * headingMotion.typeDurationPerCharacter)
   )
   return { steps, duration }
-}
-
-/** ## getAnimatedHeadingStyles(options)
- * Provides the fade and left-to-right reveal styles used by headings on the
- * redesigned pages. When a visitor prefers reduced motion, the heading is
- * shown without the animation.
- *
- * Used with `getRevealTiming` by the same page and component headings.
- */
-export function getAnimatedHeadingStyles({ isVisible, duration, steps, enabled = true }) {
-  const shouldAnimate = enabled && isVisible
-  return {
-    opacity: enabled && !isVisible ? 0 : 1,
-    clipPath: shouldAnimate ? 'inset(0)' : 'none',
-    animation: shouldAnimate
-      ? `$titleFade ${headingMotion.fadeDuration} ${headingMotion.fadeEasing} both, $titleType ${duration}s steps(${steps}, end) both`
-      : 'none',
-    '@media (prefers-reduced-motion: reduce)': {
-      opacity: 1,
-      clipPath: 'none',
-      animation: 'none',
-    },
-  }
-}
-
-export const titleRevealKeyframes = {
-  '@keyframes titleFade': {
-    from: { opacity: 0 },
-    to: { opacity: 1 },
-  },
-  '@keyframes titleType': {
-    from: { clipPath: 'inset(0 100% 0 0)' },
-    to: { clipPath: 'inset(0)' },
-  },
 }

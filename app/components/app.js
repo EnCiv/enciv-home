@@ -4,7 +4,7 @@ import { ErrorBoundary } from 'civil-client'
 import { ThemeProvider, createUseStyles } from 'react-jss'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import { theme, Components } from 'civil-pursuit'
-import { typography } from '../theme'
+import { typography, colors, padding, borderRadii, fontWeights } from '../theme'
 import EncivCookies from 'civil-server/dist/components/enciv-cookies'
 import NothingHere from './nothing-here'
 class App extends React.Component {
@@ -62,11 +62,11 @@ function SiteHelmet({ title, description, includeVerification = false }) {
       <style>{`
         .enciv-site {
           position: relative;
-          font-family: ${typography.bodyFont};
+          font-family: ${typography.fontFamily};
         }
         .enciv-site :is(h1, h2, h3, h4, h5, h6) {
-          font-family: ${typography.headingFont} !important;
-          font-weight: ${typography.headingWeight} !important;
+          font-family: ${typography.fontFamily} !important;
+          font-weight: ${fontWeights.bold} !important;
         }
         .enciv-site.not-found-shell {
           min-height: 100vh;
@@ -151,11 +151,11 @@ const useSkipLinkStyles = createUseStyles({
     top: '-5rem',
     left: '1rem',
     zIndex: 10000,
-    padding: '0.75rem 1rem',
-    border: '0.125rem solid #343433',
-    borderRadius: '0.25rem',
-    backgroundColor: '#fff',
-    color: '#343433',
+    padding: padding.control,
+    border: `0.125rem solid ${colors.bodyText}`,
+    borderRadius: borderRadii.small,
+    backgroundColor: colors.white,
+    color: colors.bodyText,
     textDecoration: 'none',
     '&:focus': {
       top: '1rem',

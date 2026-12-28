@@ -9,8 +9,45 @@ import ActionButton from './action-button'
 import MarkDown from 'markdown-to-jsx'
 import * as icons from '../svgr'
 import Block from './block'
-import { breakpoints } from '../theme'
-import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes, useRevealOnView } from './animated-heading'
+import {
+  breakpoints,
+  padding,
+  spacing,
+  headingRevealStyles,
+  typography,
+  colors,
+  accentDividerStyles,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  borderRadii,
+} from '../theme'
+import { getRevealTiming, useRevealOnView } from './animated-heading'
+
+const markdownStyleValues = {
+  formLinkBottomSpacing: '0.875rem',
+  formLinkBorder: '1px solid rgba(64, 54, 46, 0.12)',
+  formLinkShadow: '0 0.25rem 1rem rgba(42, 34, 27, 0.06)',
+  activeFormLinkBorderColor: 'rgba(190, 132, 28, 0.42)',
+  activeFormLinkShadow: '0 0.75rem 1.75rem rgba(42, 34, 27, 0.12)',
+  formLinkFocusOffset: '-0.25rem',
+  formLinkToggleSize: '2.25rem',
+}
+const formLinkHeaderStyles = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: spacing.small,
+  padding: padding.row,
+  fontFamily: typography.fontFamily,
+  fontSize: fontSizes.emphasis,
+  fontWeight: fontWeights.medium,
+  lineHeight: lineHeights.snug,
+}
+const mobileFormLinkHeaderStyles = {
+  padding: padding.rowMobile,
+  fontSize: fontSizes.bodyExtraLarge,
+}
 
 function Iconify(props) {
   const { iconName, ...otherProps } = props
@@ -108,7 +145,7 @@ const MarkdownWithImage = props => {
       ? {
           h2: {
             component: AnimatedMarkdownHeading,
-            props: { style: { fontFamily: 'Inter, sans-serif' } },
+            props: { style: { fontFamily: typography.fontFamily } },
           },
           h3: formLinkMode
             ? { component: MarkdownFormLink, props: { mode: formLinkMode } }
@@ -187,18 +224,18 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   markdownBlock: props => ({ textAlign: props.styleVariant === 'home' ? 'left' : 'center' }),
   homepageBlock: {
     '&&': {
-      backgroundColor: '#fafaf9',
-      color: '#80664a',
-      borderTop: '1px solid #e6e1d9',
-      padding: '5.25rem 2rem 8rem',
+      backgroundColor: colors.sectionBackground,
+      color: colors.warmText,
+      borderTop: `1px solid ${colors.subtleBorder}`,
+      padding: padding.pageSection,
       [`@media (max-width: ${breakpoints.tablet})`]: {
-        padding: '4rem 1.5rem 5rem',
+        padding: padding.pageSectionMobile,
       },
     },
   },
   homepageMarkdown: {
     backgroundColor: 'transparent',
-    color: '#80664a',
+    color: colors.warmText,
     textAlign: 'left',
   },
   imgFlexWrapper: {
@@ -207,7 +244,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     flexBasis: '50%',
   },
   imgBorderWrapper: {
-    borderRadius: '1rem',
+    borderRadius: borderRadii.large,
     marginTop: 'auto',
     marginBottom: 'auto',
     height: 'fit-content',
@@ -217,7 +254,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     textAlign: 'center',
     maxWidth: theme.maxPanelWidth,
     marginRight: 'auto',
-    paddingBottom: '3rem',
+    paddingBottom: spacing.wide,
     maxWidth: '100%',
     display: 'flex',
     flexDirection: 'row',
@@ -230,7 +267,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     display: 'flex',
     flexDirection: props.imgSide === 'top' ? 'column' : props.imgSide === 'left' ? 'row' : 'row-reverse',
     justifyContent: 'space-between',
-    gap: '2rem',
+    gap: spacing.large,
     marginLeft: 'auto',
     marginRight: 'auto',
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
@@ -244,7 +281,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: '2rem',
+    gap: spacing.large,
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
       flexDirection: 'column',
       marginLeft: 'auto',
@@ -261,22 +298,22 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   },
 
   mdclasses: props => ({
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontWeight: 400,
-    fontSize: '1.5rem',
-    lineHeight: '2.25rem',
+    fontWeight: fontWeights.regular,
+    fontSize: fontSizes.emphasis,
+    lineHeight: lineHeights.textLarge,
     leadingTrim: 'both',
     textEdge: 'cap',
     textAlign: 'center',
     flex: 1,
     '& h1': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
     },
     '& h2': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
       textAlign: 'left',
-      fontSize: '3rem',
+      fontSize: fontSizes.headingLarge,
       lineHeight: '3.5rem',
       marginBlockStart: 0,
       marginBlockEnd: '2rem',
@@ -285,43 +322,43 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
         display: 'block',
         width: props.lineWidth === 'partial' ? '5dvw' : 'min(100%, 64.5rem)',
         borderBottom: `${theme.colors.encivYellow} 0.25rem solid`,
-        paddingBottom: '1.5rem',
+        paddingBottom: spacing.medium,
       },
     },
     '& h3': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
       textAlign: 'left',
-      fontSize: '2rem',
-      fontWeight: 600,
+      fontSize: fontSizes.headingSmall,
+      fontWeight: fontWeights.semibold,
       marginBlockStart: 0,
       marginBlockEnd: 0,
     },
     '& h4': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
       textAlign: 'left',
-      fontSize: '1.75rem',
-      fontWeight: 600,
+      fontSize: fontSizes.emphasisLarge,
+      fontWeight: fontWeights.semibold,
       marginBlockStart: 0,
       marginBlockEnd: 0,
     },
     '& h5': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
       textAlign: 'left',
-      fontSize: '1.5rem',
-      fontWeight: 600,
+      fontSize: fontSizes.emphasis,
+      fontWeight: fontWeights.semibold,
       marginBlockStart: 0,
       marginBlockEnd: 0,
     },
     '& h6': {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: typography.fontFamily,
       textAlign: 'left',
-      fontSize: '1.25rem',
+      fontSize: fontSizes.bodyExtraLarge,
       marginBlockStart: 0,
       marginBlockEnd: 0,
     },
     '& p': {
       fontFamily: 'Inter',
-      fontSize: '1rem',
+      fontSize: fontSizes.body,
       textAlign: 'left',
     },
     '& p:first-of-type': {
@@ -334,69 +371,67 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       color: theme.colors.darkModeGray,
     },
     '& a:visited': {
-      color: '#413207',
+      color: colors.linkVisited,
     },
     '& hr': {
       display: 'block',
       border: 0,
       height: props.lineWidth === 'partial' ? '0.125rem' : '1px',
-      backgroundColor: props.lineWidth === 'partial' ? theme.colors.encivYellow : '#c9b99f',
+      backgroundColor: props.lineWidth === 'partial' ? theme.colors.encivYellow : colors.warmBorder,
       margin: props.lineWidth === 'partial' ? 'auto 0' : '2.5rem auto 3rem',
       width: props.lineWidth === 'partial' ? '5dvw' : 'min(100%, 64.5rem)',
     },
     ...(props.styleVariant === 'home'
       ? {
-          color: '#80664a',
-          fontSize: '1.375rem',
-          lineHeight: 1.6,
+          color: colors.warmText,
+          fontSize: fontSizes.lead,
+          lineHeight: lineHeights.relaxed,
           textAlign: 'left',
           '& h2': {
-            color: '#80664a',
-            fontSize: '3.4375rem',
-            fontWeight: 600,
-            lineHeight: 1.1,
+            color: colors.warmText,
+            fontSize: fontSizes.display,
+            fontWeight: fontWeights.semibold,
+            lineHeight: lineHeights.tight,
             textAlign: 'center',
             margin: '0 auto 3rem',
             '&::after': {
               content: '""',
               display: 'block',
-              width: '1.25rem',
-              height: '0.125rem',
-              backgroundColor: '#FF9114',
+              ...accentDividerStyles,
               margin: '2rem auto 0',
             },
           },
           '& h3': {
-            color: '#80664a',
-            fontSize: '2.625rem',
-            fontWeight: 600,
-            lineHeight: 1.15,
+            color: colors.warmText,
+            fontSize: fontSizes.heading,
+            fontWeight: fontWeights.semibold,
+            lineHeight: lineHeights.heading,
             textAlign: 'left',
             margin: '4rem 0 1.5rem',
-            paddingTop: '3rem',
-            borderTop: '1px solid #e6e1d9',
+            paddingTop: spacing.wide,
+            borderTop: `1px solid ${colors.subtleBorder}`,
           },
           '& p': {
-            fontSize: '1.375rem',
-            lineHeight: 1.6,
+            fontSize: fontSizes.lead,
+            lineHeight: lineHeights.relaxed,
             textAlign: 'left',
           },
           '& a': {
-            color: '#9b5b13',
-            fontWeight: 600,
+            color: colors.link,
+            fontWeight: fontWeights.semibold,
           },
           '& a[class*="actionButton"]': {
             color: theme.colors.darkModeGray,
           },
           [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
             '& h2': {
-              fontSize: '2.5rem',
-              marginBottom: '2rem',
+              fontSize: fontSizes.headingMedium,
+              marginBottom: spacing.large,
             },
             '& h3': {
-              fontSize: '2.125rem',
-              marginTop: '3rem',
-              paddingTop: '2.5rem',
+              fontSize: fontSizes.headingCompact,
+              marginTop: spacing.wide,
+              paddingTop: spacing.extraLarge,
             },
           },
         }
@@ -407,7 +442,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     color: 'white',
   },
   light: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: colors.lightGraySurface,
     color: theme.colors.darkModeGray,
   },
   headerIcon: {
@@ -417,38 +452,29 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
 
 const useFormLinkStyles = createUseStyles(theme => ({
   button: {
-    display: 'flex',
+    ...formLinkHeaderStyles,
     width: '100%',
     boxSizing: 'border-box',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '1rem',
-    padding: '1.375rem 1.5rem',
-    marginBottom: '0.875rem',
-    border: '1px solid rgba(64, 54, 46, 0.12)',
-    borderRadius: '0.5rem',
-    backgroundColor: '#fff',
-    boxShadow: '0 0.25rem 1rem rgba(42, 34, 27, 0.06)',
+    marginBottom: markdownStyleValues.formLinkBottomSpacing,
+    border: markdownStyleValues.formLinkBorder,
+    borderRadius: borderRadii.medium,
+    backgroundColor: colors.white,
+    boxShadow: markdownStyleValues.formLinkShadow,
     color: theme.colors.textBrown,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.5rem',
-    fontWeight: 500,
-    lineHeight: 1.3,
     textAlign: 'left',
     textDecoration: 'none',
     transition: 'box-shadow 250ms ease, border-color 250ms ease, color 200ms ease',
     '&:hover': {
-      borderColor: 'rgba(190, 132, 28, 0.42)',
-      boxShadow: '0 0.75rem 1.75rem rgba(42, 34, 27, 0.12)',
-      color: '#9a6412',
+      borderColor: markdownStyleValues.activeFormLinkBorderColor,
+      boxShadow: markdownStyleValues.activeFormLinkShadow,
+      color: colors.linkHover,
     },
     '&:focus-visible': {
       outline: `0.125rem solid ${theme.colors.encivYellow}`,
-      outlineOffset: '-0.25rem',
+      outlineOffset: markdownStyleValues.formLinkFocusOffset,
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '1.125rem 1rem',
-      fontSize: '1.25rem',
+      ...mobileFormLinkHeaderStyles,
     },
     '@media (prefers-reduced-motion: reduce)': {
       transition: 'none',
@@ -456,34 +482,26 @@ const useFormLinkStyles = createUseStyles(theme => ({
   },
   openLabel: {
     flex: '0 0 auto',
-    color: '#80664a',
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '0.875rem',
-    fontWeight: 600,
+    color: colors.warmText,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.caption,
+    fontWeight: fontWeights.semibold,
   },
   dropdown: {
-    marginBottom: '0.875rem',
+    marginBottom: markdownStyleValues.formLinkBottomSpacing,
     overflow: 'hidden',
-    border: '1px solid rgba(64, 54, 46, 0.12)',
-    borderRadius: '0.5rem',
-    backgroundColor: '#fff',
-    boxShadow: '0 0.25rem 1rem rgba(42, 34, 27, 0.06)',
+    border: markdownStyleValues.formLinkBorder,
+    borderRadius: borderRadii.medium,
+    backgroundColor: colors.white,
+    boxShadow: markdownStyleValues.formLinkShadow,
     '&[open]': {
-      borderColor: 'rgba(190, 132, 28, 0.42)',
-      boxShadow: '0 0.75rem 1.75rem rgba(42, 34, 27, 0.12)',
+      borderColor: markdownStyleValues.activeFormLinkBorderColor,
+      boxShadow: markdownStyleValues.activeFormLinkShadow,
     },
   },
   summary: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '1rem',
-    padding: '1.375rem 1.5rem',
+    ...formLinkHeaderStyles,
     color: theme.colors.textBrown,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.5rem',
-    fontWeight: 500,
-    lineHeight: 1.3,
     listStyle: 'none',
     cursor: 'pointer',
     '&::-webkit-details-marker': {
@@ -491,39 +509,35 @@ const useFormLinkStyles = createUseStyles(theme => ({
     },
     '&:focus-visible': {
       outline: `0.125rem solid ${theme.colors.encivYellow}`,
-      outlineOffset: '-0.25rem',
+      outlineOffset: markdownStyleValues.formLinkFocusOffset,
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '1.125rem 1rem',
-      fontSize: '1.25rem',
+      ...mobileFormLinkHeaderStyles,
     },
   },
   toggleIcon: {
     display: 'grid',
     placeItems: 'center',
-    flex: '0 0 2.25rem',
-    width: '2.25rem',
-    height: '2.25rem',
+    flex: `0 0 ${markdownStyleValues.formLinkToggleSize}`,
+    width: markdownStyleValues.formLinkToggleSize,
+    height: markdownStyleValues.formLinkToggleSize,
     borderRadius: '50%',
     backgroundColor: theme.colors.encivYellow,
     color: theme.colors.darkModeGray,
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.5rem',
-    fontWeight: 400,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.emphasis,
+    fontWeight: fontWeights.regular,
     lineHeight: 1,
   },
   dropdownContent: {
     padding: '0 1.5rem 1.5rem',
   },
   openLink: {
-    color: '#9b5b13',
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1rem',
-    fontWeight: 600,
+    color: colors.link,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.body,
+    fontWeight: fontWeights.semibold,
   },
 }))
 
-const useAnimatedHeadingStyles = createUseStyles({
-  heading: props => getAnimatedHeadingStyles(props),
-  ...titleRevealKeyframes,
-})
+const useAnimatedHeadingStyles = createUseStyles(headingRevealStyles)

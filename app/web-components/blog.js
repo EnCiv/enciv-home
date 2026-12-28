@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import HeroBlock from '../components/hero-block'
 import ArticleThumbnailsBlock from '../components/article-thumbnails-block'
+import { colors } from '../theme'
 const pageSize = 10
 export default function Blog(props) {
   const { subject, imgUrl } = props
@@ -21,7 +22,7 @@ export default function Blog(props) {
         subject={subject}
         height="22rem"
         variant="homepage"
-        featherBottomColor="#343433"
+        featherBottomColor={colors.bodyText}
         compact
         showScrollCue={false}
         actionText=""

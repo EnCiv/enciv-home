@@ -5,8 +5,22 @@ import HeroBlock from '../components/hero-block'
 import ActionButton from '../components/action-button'
 import { BrevoHelmet } from '../components/brevo-join'
 import MarkDown from 'markdown-to-jsx'
-import { breakpoints } from '../theme'
-import { getAnimatedHeadingStyles, getRevealTiming, titleRevealKeyframes, useRevealOnView } from '../components/animated-heading'
+import {
+  breakpoints,
+  colors,
+  padding,
+  headingRevealStyles,
+  typography,
+  accentDividerStyles,
+  fontSizes,
+  lineHeights,
+  contentWidths,
+  fontWeights,
+  spacing,
+  borderRadii,
+} from '../theme'
+import { getRevealTiming, useRevealOnView } from '../components/animated-heading'
+
 
 function ToolsActionButton({ style = {}, ...props }) {
   return (
@@ -16,9 +30,9 @@ function ToolsActionButton({ style = {}, ...props }) {
         ...style,
         minHeight: '3.5rem',
         padding: '1rem 1.75rem',
-        fontSize: '1.375rem',
-        lineHeight: '1.5rem',
-        marginTop: '1.5rem',
+        fontSize: fontSizes.lead,
+        lineHeight: lineHeights.textSmall,
+        marginTop: spacing.medium,
         boxSizing: 'border-box',
       }}
     />
@@ -48,7 +62,7 @@ export default function About(props) {
     location,
     imgUrl,
     height = '32rem',
-    textColor = '#fff',
+    textColor = colors.white,
     textShadow = '0 0.125rem 0.5rem rgba(0, 0, 0, 0.45)',
   } = props
   const classes = useStyles()
@@ -97,7 +111,7 @@ export default function About(props) {
       <HeroBlock
         mode="dark"
         variant="homepage"
-        featherBottomColor="#fafaf9"
+        featherBottomColor={colors.sectionBackground}
         subject={subject}
         actionText=""
         height={height}
@@ -136,42 +150,42 @@ export default function About(props) {
 
 const useStyles = createUseStyles({
   about: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
   },
   aboutSection: {
-    backgroundColor: '#fafaf9',
-    borderTop: '1px solid #e6e1d9',
-    padding: '5.25rem 2rem 8rem',
+    backgroundColor: colors.sectionBackground,
+    borderTop: `1px solid ${colors.subtleBorder}`,
+    padding: padding.pageSection,
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '4rem 1.5rem 5rem',
+      padding: padding.pageSectionMobile,
     },
   },
   toolsIntroSection: {
-    backgroundColor: '#fafaf9',
-    borderTop: '1px solid #e6e1d9',
+    backgroundColor: colors.sectionBackground,
+    borderTop: `1px solid ${colors.subtleBorder}`,
     padding: '5.25rem 2rem',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '4rem 1.5rem',
+      padding: padding.sectionNarrow,
     },
   },
   toolsSection: {
-    backgroundColor: '#fff',
-    borderTop: '1px solid #e6e1d9',
+    backgroundColor: colors.white,
+    borderTop: `1px solid ${colors.subtleBorder}`,
     padding: '5rem 2rem 6rem',
     [`@media (max-width: ${breakpoints.tablet})`]: {
-      padding: '4rem 1.5rem 5rem',
+      padding: padding.pageSectionMobile,
     },
   },
   toolsSectionAlternate: {
-    backgroundColor: '#fafaf9',
+    backgroundColor: colors.sectionBackground,
   },
   aboutContent: {
-    maxWidth: '80rem',
+    maxWidth: contentWidths.wide,
     margin: '0 auto',
-    color: '#80664a',
-    fontFamily: 'Inter, sans-serif',
-    fontSize: '1.375rem',
-    lineHeight: 1.6,
+    color: colors.warmText,
+    fontFamily: typography.fontFamily,
+    fontSize: fontSizes.lead,
+    lineHeight: lineHeights.relaxed,
     '& p': {
       margin: '0 0 1.5rem',
     },
@@ -179,53 +193,51 @@ const useStyles = createUseStyles({
       marginBottom: 0,
     },
     '& b, & strong': {
-      fontWeight: 600,
+      fontWeight: fontWeights.semibold,
     },
     '& a': {
-      color: '#9b5b13',
+      color: colors.link,
     },
     '& a[class*="actionButton"]': {
-      color: '#343433',
-      fontWeight: 700,
+      color: colors.bodyText,
+      fontWeight: fontWeights.bold,
       opacity: 1,
       '&:active, &:visited': {
-        color: '#343433',
+        color: colors.bodyText,
         opacity: 1,
       },
     },
     '& h2': {
-      color: '#80664a',
-      fontFamily: 'Inter, sans-serif',
-      fontSize: '3.4375rem',
-      lineHeight: 1.1,
-      fontWeight: 400,
+      color: colors.warmText,
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.display,
+      lineHeight: lineHeights.tight,
+      fontWeight: fontWeights.regular,
       textAlign: 'center',
       margin: '0 auto 3rem',
       '&::after': {
         content: '""',
         display: 'block',
-        width: '1.25rem',
-        height: '0.125rem',
-        backgroundColor: '#FF9114',
+        ...accentDividerStyles,
         margin: '2rem auto 0',
       },
     },
     '& h3': {
-      color: '#80664a',
-      fontFamily: 'Inter, sans-serif',
-      fontSize: '2.625rem',
-      lineHeight: 1.15,
-      fontWeight: 400,
+      color: colors.warmText,
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.heading,
+      lineHeight: lineHeights.heading,
+      fontWeight: fontWeights.regular,
       textAlign: 'left',
       margin: '4rem 0 1.5rem',
-      paddingTop: '3rem',
-      borderTop: '1px solid #e6e1d9',
+      paddingTop: spacing.wide,
+      borderTop: `1px solid ${colors.subtleBorder}`,
     },
     '& div:has(> img)': {
       display: 'grid',
       gridTemplateColumns: '8rem minmax(0, 1fr)',
       alignItems: 'start',
-      gap: '1.5rem',
+      gap: spacing.medium,
       clear: 'both !important',
       overflow: 'visible !important',
       margin: '2.5rem 0 !important',
@@ -241,8 +253,8 @@ const useStyles = createUseStyles({
       objectFit: 'cover',
       float: 'none !important',
       margin: '0 !important',
-      borderRadius: '1.5rem',
-      border: '1px solid #e6e1d9',
+      borderRadius: borderRadii.extraLarge,
+      border: `1px solid ${colors.subtleBorder}`,
       boxSizing: 'border-box',
       opacity: 0,
       transform: 'translateY(1.5rem)',
@@ -257,20 +269,20 @@ const useStyles = createUseStyles({
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
       '& h2': {
-        fontSize: '2.5rem',
-        marginBottom: '2rem',
+        fontSize: fontSizes.headingMedium,
+        marginBottom: spacing.large,
       },
       '& h3': {
-        fontSize: '2.125rem',
-        marginTop: '3rem',
-        paddingTop: '2.5rem',
+        fontSize: fontSizes.headingCompact,
+        marginTop: spacing.wide,
+        paddingTop: spacing.extraLarge,
       },
       '& div:has(> img)': {
-        gap: '1rem',
+        gap: spacing.small,
       },
     },
     [`@media (max-width: 36rem)`]: {
-      fontSize: '1.125rem',
+      fontSize: fontSizes.bodyLarge,
       '& div:has(> img)': {
         gridTemplateColumns: '1fr',
       },
@@ -285,53 +297,48 @@ const useStyles = createUseStyles({
     },
   },
   toolsContent: {
-    maxWidth: '72.8rem',
+    maxWidth: contentWidths.standard,
     '& h3': {
-      fontSize: '2.625rem',
+      fontSize: fontSizes.heading,
       margin: '0 0 1.25rem',
       paddingTop: 0,
       borderTop: 0,
       '&::after': {
         content: '""',
         display: 'block',
-        width: '1.25rem',
-        height: '0.125rem',
-        backgroundColor: '#FF9114',
-        marginTop: '1rem',
+        ...accentDividerStyles,
+        marginTop: spacing.small,
       },
     },
     '& h3 + p': {
-      fontFamily: 'Inter, sans-serif',
-      fontSize: '1.5rem',
-      fontWeight: 500,
-      lineHeight: 1.3,
-      marginBottom: '1.5rem',
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.emphasis,
+      fontWeight: fontWeights.medium,
+      lineHeight: lineHeights.snug,
+      marginBottom: spacing.medium,
     },
     '& hr': {
       width: 'min(100%, 64.5rem)',
       height: '1px',
       border: 0,
-      backgroundColor: '#c9b99f',
+      backgroundColor: colors.warmBorder,
       margin: '2.5rem auto 3rem',
     },
     '& p b, & p strong': {
       color: '#5f523f',
-      fontWeight: 600,
+      fontWeight: fontWeights.semibold,
     },
     [`@media (max-width: ${breakpoints.tablet})`]: {
       '& h3': {
-        fontSize: '2.125rem',
-        marginTop: '3rem',
-        paddingTop: '2.5rem',
+        fontSize: fontSizes.headingCompact,
+        marginTop: spacing.wide,
+        paddingTop: spacing.extraLarge,
       },
       '& h3 + p': {
-        fontSize: '1.25rem',
+        fontSize: fontSizes.bodyExtraLarge,
       },
     },
   },
 })
 
-const useAnimatedHeadingStyles = createUseStyles({
-  heading: props => getAnimatedHeadingStyles(props),
-  ...titleRevealKeyframes,
-})
+const useAnimatedHeadingStyles = createUseStyles(headingRevealStyles)

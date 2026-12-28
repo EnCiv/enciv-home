@@ -9,6 +9,12 @@ import cx from 'classnames'
 import { Components } from 'civil-pursuit'
 import BrevoJoin from './brevo-join'
 import * as icons from '../svgr'
+import { typography, borderRadii, fontWeights, fontSizes, lineHeights } from '../theme'
+
+const buttonStyleValues = {
+  beveledShadow: '0 0.2rem 0 rgba(0,0,0,.42), 0 0.45rem 0.8rem rgba(0,0,0,.24), inset 0 0.0625rem 0 rgba(255,255,255,.55)',
+  largeRadius: '0.625rem',
+}
 
 function Iconify(props) {
   const { iconName, ...otherProps } = props
@@ -89,15 +95,15 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
           ? 'transparent'
           : theme.colors.encivYellow,
     color: props.variant === 'secondary' || props.mode === 'transparent' ? 'white' : theme.colors.darkModeGray,
-    borderRadius: '0.5rem',
+    borderRadius: borderRadii.medium,
     border: props.variant === 'secondary' ? '1px solid #FFE8BE' : props.mode === 'transparent' ? '0.1rem solid white' : 'none',
-    fontWeight: 700,
-    fontSize: '1.25rem',
-    lineHeight: '1.5rem',
-    fontFamily: 'Inter, sans-serif',
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.bodyExtraLarge,
+    lineHeight: lineHeights.textSmall,
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
     padding: '0.75rem 1.5rem',
-    boxShadow: '0 0.2rem 0 rgba(0,0,0,.42), 0 0.45rem 0.8rem rgba(0,0,0,.24), inset 0 0.0625rem 0 rgba(255,255,255,.55)',
+    boxShadow: buttonStyleValues.beveledShadow,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -115,18 +121,18 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
       outline: theme.focusOutline,
     },
     '&[data-size="large"]': {
-      fontSize: '1.5rem',
-      lineHeight: '1.8rem',
+      fontSize: fontSizes.emphasis,
+      lineHeight: lineHeights.textMedium,
       padding: '0.9rem 3rem',
-      borderRadius: '0.625rem',
+      borderRadius: buttonStyleValues.largeRadius,
       boxSizing: 'border-box',
     },
     '@media (max-width: 38rem)': {
       '&[data-size="large"]': {
-        fontSize: '1.5rem',
-        lineHeight: '1.8rem',
+        fontSize: fontSizes.emphasis,
+        lineHeight: lineHeights.textMedium,
         padding: '0.9rem 1.5rem',
-        borderRadius: '0.625rem',
+        borderRadius: buttonStyleValues.largeRadius,
       },
     },
   }),
@@ -135,7 +141,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     borderLeft: '0.125rem solid rgba(255,255,255,.4)',
     borderRight: '0.125rem solid rgba(102,68,0,.24)',
     borderBottom: '0.1875rem solid rgba(102,68,0,.42)',
-    boxShadow: '0 0.2rem 0 rgba(0,0,0,.42), 0 0.45rem 0.8rem rgba(0,0,0,.24), inset 0 0.0625rem 0 rgba(255,255,255,.55)',
+    boxShadow: buttonStyleValues.beveledShadow,
     boxSizing: 'border-box',
   },
   buttonContent: {

@@ -1,7 +1,16 @@
 import React, { useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import CloseX from './close-x'
-import { brevoGlassSurfaceStyles } from './brevo-join'
+import {
+  brevoGlassSurfaceStyles,
+  typography,
+  colors,
+  fontSizes,
+  contentWidths,
+  padding,
+  fontWeights,
+  lineHeights,
+} from '../theme'
 
 const SEENTIME = 10000
 
@@ -61,40 +70,40 @@ export default function BrevoCommunity(props) {
 const useStylesFromThemeFunction = createUseStyles(theme => ({
   brevoCommnity: {
     ...brevoGlassSurfaceStyles,
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontSize: '1rem',
+    fontSize: fontSizes.body,
     position: 'absolute',
     width: 'calc(100% - 2rem)',
-    maxWidth: '33.75rem',
+    maxWidth: contentWidths.form,
     boxSizing: 'border-box',
     zIndex: 1,
-    color: '#343433',
+    color: colors.bodyText,
     left: '50%',
     top: '1.5rem',
     transform: 'translateX(-50%)',
-    padding: '2rem',
+    padding: padding.cardRoomy,
     textAlign: 'left',
     '& h2': {
-      fontFamily: 'Inter, sans-serif',
-      fontSize: '2rem',
-      fontWeight: 600,
-      lineHeight: 1.15,
-      color: '#343433',
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.headingSmall,
+      fontWeight: fontWeights.semibold,
+      lineHeight: lineHeights.heading,
+      color: colors.bodyText,
       margin: '0 2rem 0.75rem 0',
     },
     '& p': {
       margin: '0 0 0.75rem',
-      color: '#5d5d5c',
-      fontSize: '1rem',
-      lineHeight: 1.6,
+      color: colors.mutedText,
+      fontSize: fontSizes.body,
+      lineHeight: lineHeights.relaxed,
       '&:last-child': {
         marginBottom: 0,
       },
     },
     '@media (max-width: 38rem)': {
       top: '1rem',
-      padding: '1.5rem',
+      padding: padding.card,
     },
   },
 }))

@@ -4,6 +4,12 @@ import ArticleBlock from './article-block'
 import cx from 'classnames'
 import CloseX from './close-x'
 import { Components } from 'civil-pursuit'
+import { colors, spacing, borderRadii } from '../theme'
+
+const articleThumbnailStyleValues = {
+  height: '22rem',
+}
+
 const { PrimaryButton } = Components
 
 export default function ArticleThumbnailsBlock(props) {
@@ -52,21 +58,21 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   articlesBlock: {
     position: 'relative',
     textAlign: 'center',
-    paddingTop: '4rem',
-    paddingBottom: '4rem',
+    paddingTop: spacing.extraWide,
+    paddingBottom: spacing.extraWide,
     minHeight: '65rem',
   },
   wrapper: {
     maxWidth: theme.maxPanelWidth,
     marginLeft: 'auto',
     marginRight: 'auto',
-    paddingLeft: '2rem',
-    paddingRight: '2rem',
+    paddingLeft: spacing.large,
+    paddingRight: spacing.large,
     boxSizing: 'border-box',
     whiteSpace: 'pre-line',
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
-      paddingLeft: '1rem',
-      paddingRight: '1rem',
+      paddingLeft: spacing.small,
+      paddingRight: spacing.small,
     },
   },
   thumbnail: {
@@ -77,12 +83,12 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     alignSelf: 'stretch',
     minWidth: 0,
     padding: '1.5rem!important',
-    borderRadius: '0.5rem',
-    border: '1px solid #e6e1d9',
+    borderRadius: borderRadii.medium,
+    border: `1px solid ${colors.subtleBorder}`,
     boxShadow: '0 0.5rem 1.25rem rgba(38, 42, 45, 0.16)',
     width: '100%',
-    height: '22rem',
-    minHeight: '22rem',
+    height: articleThumbnailStyleValues.height,
+    minHeight: articleThumbnailStyleValues.height,
     boxSizing: 'border-box',
     overflow: 'hidden',
     cursor: 'pointer',
@@ -93,7 +99,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     filter: 'drop-shadow(0 0.2rem 0.4rem rgba(38, 42, 45, 0.12))',
     '&:hover, &:focus-visible': {
       transform: 'translateY(-0.125rem) scale(1.025)',
-      borderColor: '#c9b99f',
+      borderColor: colors.warmBorder,
       boxShadow: '0 1rem 2rem rgba(38, 42, 45, 0.24)',
       filter: 'drop-shadow(0 0.4rem 0.8rem rgba(38, 42, 45, 0.18))',
       zIndex: 1,
@@ -117,7 +123,7 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   informationGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 16rem), 1fr))',
-    gap: '2rem',
+    gap: spacing.large,
     width: '100%',
     justifyContent: 'center',
   },
@@ -126,11 +132,11 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     color: 'white',
   },
   light: {
-    backgroundColor: '#f2f0ed',
+    backgroundColor: colors.mutedSurface,
     color: theme.colors.darkModeGray,
   },
   loadMoreButton: {
-    marginTop: '4rem',
+    marginTop: spacing.extraWide,
   },
   '@keyframes articleFadeIn': {
     from: { opacity: 0 },
