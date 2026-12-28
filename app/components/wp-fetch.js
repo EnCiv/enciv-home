@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import parse from 'html-react-parser'
+import { spacing } from '../theme'
 const apiFetch = require('@wordpress/api-fetch').default
 
 export default function WpFetch(props) {
@@ -36,8 +37,8 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   wpFetch: {
     '& img': {
       float: 'left',
-      paddingRight: '1rem',
-      paddingBottom: '1rem',
+      paddingRight: spacing.small,
+      paddingBottom: spacing.small,
     },
   },
 }))

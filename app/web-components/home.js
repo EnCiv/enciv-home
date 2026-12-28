@@ -1,3 +1,10 @@
+/**
+ * # home.js
+ * Renders the blocks supplied by a page's iota in their configured order.
+ * [App](../components/app.js) passes the iota through the web-component
+ * registry for /, /home, and /national-deliberations.
+ * [Home wrapper plan](../../docs/home-iota-wrapper.md)
+ */
 import React from 'react'
 import HeroBlock from '../components/hero-block'
 import TextBlock from '../components/text-block'
@@ -7,20 +14,24 @@ import { BrevoHelmet } from '../components/brevo-join'
 import MarkdownBlock from '../components/markdown-block'
 import VideoBlock from '../components/video-block'
 import CivilPursuitQuestionsBlock from '../components/civil-pursuit-questions-block'
+import { HomeMissionBlock, HomeConcernsBlock } from '../components/home-sections'
 
 const Blocks = {
-  HeroBlock: HeroBlock,
-  TextBlock: TextBlock,
-  VideoBlock: VideoBlock,
-  MarkdownBlock: MarkdownBlock,
-  Faq: Faq,
-  CivilPursuitQuestionsBlock: CivilPursuitQuestionsBlock,
+  HeroBlock,
+  TextBlock,
+  VideoBlock,
+  MarkdownBlock,
+  Faq,
+  CivilPursuitQuestionsBlock,
+  HomeMissionBlock,
+  HomeConcernsBlock,
 }
+
 /**
  * ## Home(props) ⇒ {React.ReactElement}
  * Renders the home page from the block configuration in an iota.
  *
- * **Kind:** function  
+ * **Kind:** function
  * **Access:** public
  *
  * ## Parameters
@@ -42,17 +53,16 @@ const Blocks = {
  * ## See Also
  * - [iotas.json](../../iotas.json) - Example iota initialization data.
  */
-export default function Home(props) {
-  const { subject, description, location, blocks } = props
+export default function Home({ location, blocks }) {
   return (
     <div>
       <BrevoHelmet />
       <BrevoCommunity location={location} />
-      {blocks.map((block, i) => {
+      {blocks.map((block, index) => {
         const { key, ...otherProps } = block
-        if (!Blocks[key]) return null
         const Component = Blocks[key]
-        return <Component key={block + '-' + i} {...otherProps} />
+        if (!Component) return null
+        return <Component key={`${key}-${index}`} {...otherProps} />
       })}
     </div>
   )

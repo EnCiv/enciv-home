@@ -1,6 +1,16 @@
 import React, { useState } from 'react'
 import { createUseStyles } from 'react-jss'
 import CloseX from './close-x'
+import {
+  brevoGlassSurfaceStyles,
+  typography,
+  colors,
+  fontSizes,
+  contentWidths,
+  padding,
+  fontWeights,
+  lineHeights,
+} from '../theme'
 
 const SEENTIME = 10000
 
@@ -22,7 +32,7 @@ export default function BrevoCommunity(props) {
     }
     return (
       seen !== 'submitted' && (
-        <div className={classes.brevoCommnity}>
+        <div className={classes.brevoCommnity} role="status">
           <CloseX
             title={'close message'}
             onClick={() => {
@@ -42,7 +52,7 @@ export default function BrevoCommunity(props) {
     if (typeof window !== 'undefined') setTimeout(() => setSeen('confirmed'), SEENTIME)
     return (
       seen !== 'confirmed' && (
-        <div className={classes.brevoCommnity}>
+        <div className={classes.brevoCommnity} role="status">
           <CloseX
             title={'close message'}
             onClick={() => {
@@ -59,19 +69,41 @@ export default function BrevoCommunity(props) {
 
 const useStylesFromThemeFunction = createUseStyles(theme => ({
   brevoCommnity: {
-    fontFamily: 'Montserrat',
+    ...brevoGlassSurfaceStyles,
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontSize: '1.25rem',
+    fontSize: fontSizes.body,
     position: 'absolute',
-    width: '50%',
+    width: 'calc(100% - 2rem)',
+    maxWidth: contentWidths.form,
+    boxSizing: 'border-box',
     zIndex: 1,
-    background: 'white',
-    color: 'black',
+    color: colors.bodyText,
     left: '50%',
+    top: '1.5rem',
     transform: 'translateX(-50%)',
-    padding: '2rem',
-    border: '0.25rem solid black',
-    borderRadius: '1rem',
-    textAlign: 'center',
+    padding: padding.cardRoomy,
+    textAlign: 'left',
+    '& h2': {
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.headingSmall,
+      fontWeight: fontWeights.semibold,
+      lineHeight: lineHeights.heading,
+      color: colors.bodyText,
+      margin: '0 2rem 0.75rem 0',
+    },
+    '& p': {
+      margin: '0 0 0.75rem',
+      color: colors.mutedText,
+      fontSize: fontSizes.body,
+      lineHeight: lineHeights.relaxed,
+      '&:last-child': {
+        marginBottom: 0,
+      },
+    },
+    '@media (max-width: 38rem)': {
+      top: '1rem',
+      padding: padding.card,
+    },
   },
 }))

@@ -8,6 +8,7 @@ import ActionButton from './action-button'
 import MarkDown from 'markdown-to-jsx'
 import * as icons from '../svgr'
 import Block from './block'
+import { typography, contentCopyStyles, fontSizes, fontWeights, lineHeights, spacing } from '../theme'
 
 function Iconify(props) {
   const { iconName, ...otherProps } = props
@@ -27,6 +28,7 @@ const TextBlock = props => {
     iconName, // A string name corresponding to an svgr component
     side = 'left', // The side to show the icon, if provided.
     imgUrl = '',
+    imgAlt = '',
     ...otherProps
   } = props
   const classes = useStylesFromThemeFunction({ side })
@@ -88,7 +90,7 @@ const TextBlock = props => {
               <div className={side == 'left' ? classes.innerWrapperIconLeft : classes.innerWrapperIconRight}>
                 {textSection}
                 <div className={cx(classes.textBlockImage)}>
-                  <img className={cx(classes.imageUrl)} src={imgUrl} />
+                  <img className={cx(classes.imageUrl)} src={imgUrl} alt={imgAlt} />
                 </div>
               </div>
             </div>
@@ -133,11 +135,11 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   textBlockImage: {
     flex: '1',
     textAlign: 'left',
-    paddingRight: '2rem',
+    paddingRight: spacing.large,
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
-      marginTop: '2rem',
-      paddingLeft: '2rem',
-      paddingRight: '2rem',
+      marginTop: spacing.large,
+      paddingLeft: spacing.large,
+      paddingRight: spacing.large,
       marginRight: 0,
     },
   },
@@ -199,45 +201,33 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     },
   },
   subject: {
-    fontSize: '3rem',
-    fontFamily: 'Montserrat',
+    fontSize: fontSizes.headingLarge,
+    fontFamily: typography.fontFamily,
     fontStyle: 'normal',
-    fontWeight: 700,
-    lineHeight: '3.6875rem',
+    fontWeight: fontWeights.bold,
+    lineHeight: lineHeights.title,
     marginTop: 0,
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
       textAlign: 'center',
     },
   },
   description: {
-    fontFamily: 'Inter',
-    fontStyle: 'normal',
-    fontWeight: 400,
-    fontSize: '1.5rem',
-    lineHeight: '2.25rem',
-    leadingTrim: 'both',
-    textEdge: 'cap',
+    ...contentCopyStyles,
     textAlign: 'left',
   },
   subPoints: {
-    fontFamily: 'Inter',
-    fontStyle: 'normal',
-    fontWeight: 400,
-    fontSize: '1.5rem',
-    lineHeight: '2.25rem',
-    leadingTrim: 'both',
-    textEdge: 'cap',
+    ...contentCopyStyles,
     textAlign: 'center',
     listStylePosition: 'inside',
-    marginLeft: '2rem',
-    marginRight: '2rem',
+    marginLeft: spacing.large,
+    marginRight: spacing.large,
     paddingLeft: 0,
     '& li::marker': {
       content: '"\u2022 "',
     },
   },
   actionButton: {
-    marginTop: '3rem',
+    marginTop: spacing.wide,
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
       marginTop: 0,
       textAlign: 'center',

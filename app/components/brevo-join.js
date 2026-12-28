@@ -3,52 +3,57 @@ import { createUseStyles } from 'react-jss'
 import { Helmet } from 'react-helmet-async'
 import AnimateHeight from 'react-animate-height'
 import cx from 'classnames'
+import {
+  brevoGlassSurfaceStyles,
+  typography,
+  colors,
+  fontWeights,
+  lineHeights,
+  padding,
+  borderRadii,
+  fontSizes,
+  contentWidths,
+  spacing,
+} from '../theme'
+
+const brevoStyleValues = {
+  labelBottomSpacing: '0.25rem',
+  placeholderColor: '#c0ccda',
+  messageRadius: '0.1875rem',
+  rowPadding: '0.5rem 0',
+  submitButtonShadow: '0 0.25rem 0.5rem rgba(0,0,0,.16), inset 0 0.0625rem 0 rgba(255,255,255,.55)',
+}
+export { brevoGlassSurfaceStyles } from '../theme'
 export function BrevoHelmet() {
   return (
     <Helmet>
       <style type="text/css">
         {`
-          @font-face {
-            font-display: block;
-            font-family: Roboto;
-            src: url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/7529907e9eaf8ebb5220c5f9850e3811.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/25c678feafdc175a70922a116c9be3e7.woff) format("woff")
-          }
-
-          @font-face {
-            font-display: fallback;
-            font-family: Roboto;
-            font-weight: 600;
-            src: url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/6e9caeeafb1f3491be3e32744bc30440.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/71501f0d8d5aa95960f6475d5487d4c2.woff) format("woff")
-          }
-
-          @font-face {
-            font-display: fallback;
-            font-family: Roboto;
-            font-weight: 700;
-            src: url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/3ef7cf158f310cf752d5ad08cd0e7e60.woff2) format("woff2"), url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/ece3a1d82f18b60bcce0211725c476aa.woff) format("woff")
-          }
-
           #sib-container input:-ms-input-placeholder {
             text-align: left;
-            font-family: "Helvetica", sans-serif;
-            color: #c0ccda;
+            font-family: ${typography.fontFamily};
+            color: ${brevoStyleValues.placeholderColor};
           }
 
           #sib-container input::placeholder {
             text-align: left;
-            font-family: "Helvetica", sans-serif;
-            color: #c0ccda;
+            font-family: ${typography.fontFamily};
+            color: ${brevoStyleValues.placeholderColor};
           }
 
           #sib-container textarea::placeholder {
             text-align: left;
-            font-family: "Helvetica", sans-serif;
-            color: #c0ccda;
+            font-family: ${typography.fontFamily};
+            color: ${brevoStyleValues.placeholderColor};
           }
 
           #sib-container a {
             text-decoration: underline;
-            color: #2BB2FC;
+            color: #00476b;
+          }
+
+          #sib-container .sib-form-block p {
+            color: ${colors.bodyText} !important;
           }
 
           #sib-container input{
@@ -64,7 +69,7 @@ export function BrevoHelmet() {
             top: 0;
             right: 0;
             color: black;
-            font-size: 1.5rem;
+            font-size: ${fontSizes.emphasis};
           }
 
           #sib-container .sib-close-button:hover {
@@ -129,8 +134,8 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
   signupform: {
     float: 'right',
     maxWidth: '20rem',
-    paddingLeft: '2rem',
-    backgroundColor: '#F2F2F2',
+    paddingLeft: spacing.large,
+    backgroundColor: 'transparent',
     [`@media (max-width: ${theme.condensedWidthBreakPoint})`]: {
       float: 'none',
       maxWidth: '100%',
@@ -140,9 +145,87 @@ const useStylesFromThemeFunction = createUseStyles(theme => ({
     '& input': {
       lineHeight: '200%',
     },
+  },
+  brevoForm: {
     '& #sib-container': {
-      paddingLeft: '0.5rem',
-      paddingRight: '0',
+      ...brevoGlassSurfaceStyles,
+      backgroundColor: `${brevoGlassSurfaceStyles.backgroundColor} !important`,
+      border: `${brevoGlassSurfaceStyles.border} !important`,
+      borderRadius: `${brevoGlassSurfaceStyles.borderRadius} !important`,
+    },
+    '& #sib-container .form__label-row': {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: '0.375rem',
+    },
+    '& #sib-container .entry__label': {
+      display: 'block',
+      marginBottom: brevoStyleValues.labelBottomSpacing,
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.smallText,
+      fontWeight: fontWeights.semibold,
+      lineHeight: lineHeights.standard,
+      color: colors.bodyText,
+    },
+    '& #sib-container .entry__field': {
+      width: '100%',
+      padding: '0 !important',
+      border: '0 !important',
+      borderRadius: '0 !important',
+      background: 'transparent !important',
+      boxShadow: 'none !important',
+    },
+    '& #sib-container input.input': {
+      width: '100%',
+      minHeight: '3rem',
+      padding: padding.control,
+      boxSizing: 'border-box',
+      border: `1px solid ${colors.warmBorder}`,
+      borderRadius: borderRadii.medium,
+      backgroundColor: colors.white,
+      boxShadow: 'inset 0 0.0625rem 0.1875rem rgba(52,52,51,.12)',
+      color: colors.bodyText,
+      fontFamily: typography.fontFamily,
+      fontSize: fontSizes.body,
+      '&:focus': {
+        outline: 'none',
+        borderColor: '#b18c00',
+        boxShadow: '0 0 0 0.1875rem rgba(255,195,21,.24)',
+      },
+    },
+    '& #sib-container .sib-input': {
+      marginBottom: spacing.extraSmall,
+    },
+    '& #sib-container .entry__error': {
+      marginTop: spacing.extraSmall,
+      lineHeight: lineHeights.standard,
+    },
+    '& #sib-container .entry__specification': {
+      display: 'block',
+      marginTop: spacing.extraSmall,
+      lineHeight: lineHeights.body,
+    },
+    '& #sib-container .sib-optin p': {
+      margin: 0,
+      lineHeight: lineHeights.body,
+    },
+    '& #sib-container .sib-form-block__button': {
+      boxShadow: brevoStyleValues.submitButtonShadow,
+      transition: 'transform 150ms ease, box-shadow 150ms ease',
+      '&:hover': {
+        transform: 'translateY(-0.0625rem)',
+        boxShadow: '0 0.375rem 0.75rem rgba(0,0,0,.18), inset 0 0.0625rem 0 rgba(255,255,255,.55)',
+      },
+      '&:focus-visible': {
+        outline: `0.125rem solid ${colors.bodyText}`,
+        outlineOffset: '0.125rem',
+      },
+    },
+    '@media (max-width: 38rem)': {
+      '& #sib-container': {
+        padding: '1rem !important',
+      },
     },
   },
 }))
@@ -217,7 +300,7 @@ export default function BrevoJoin(props) {
         className="sib-form"
         style={{
           textAlign: 'center',
-          backgroundColor: '#343433',
+          backgroundColor: 'transparent',
           padding: 0,
           position: 'absolute',
           left: '50%',
@@ -235,6 +318,7 @@ export default function BrevoJoin(props) {
 
 function BrevoForm(props) {
   const { forceClose, formRef } = props
+  const classes = useStylesFromThemeFunction()
   if (typeof window !== 'undefined' && !window.brevoHelmet) {
     window.brevoHelmet = true
     // running on the browser
@@ -254,19 +338,19 @@ function BrevoForm(props) {
     window.AUTOHIDE = Boolean(0)
   }
   return (
-    <div id="sib-form-container" className="sib-form-container">
+    <div id="sib-form-container" className={cx('sib-form-container', classes.brevoForm)}>
       <div
         id="error-message"
         className="sib-form-message-panel"
         style={{
-          fontSize: '1rem',
+          fontSize: fontSizes.body,
           textAlign: 'left',
-          fontFamily: '"Helvetica", sans-serif',
-          color: '#661d1d',
-          backgroundColor: '#ffeded',
-          borderRadius: '0.1875rem',
-          borderColor: '#ff4949',
-          maxWidth: '33.75rem',
+          fontFamily: typography.fontFamily,
+          color: colors.errorText,
+          backgroundColor: colors.errorBackground,
+          borderRadius: brevoStyleValues.messageRadius,
+          borderColor: colors.errorBorder,
+          maxWidth: contentWidths.form,
         }}
       >
         <div className="sib-form-message-panel__text sib-form-message-panel__text--center">
@@ -283,14 +367,14 @@ function BrevoForm(props) {
         id="success-message"
         className="sib-form-message-panel"
         style={{
-          fontSize: '1rem',
+          fontSize: fontSizes.body,
           textAlign: 'left',
-          fontFamily: '"Helvetica", sans-serif',
-          color: '#085229',
-          backgroundColor: '#e7faf0',
-          borderRadius: '0.1875rem',
-          borderColor: '#13ce66',
-          maxWidth: '33.75rem',
+          fontFamily: typography.fontFamily,
+          color: colors.successText,
+          backgroundColor: colors.successBackground,
+          borderRadius: brevoStyleValues.messageRadius,
+          borderColor: colors.successBorder,
+          maxWidth: contentWidths.form,
         }}
       >
         <div className="sib-form-message-panel__text sib-form-message-panel__text--center">
@@ -306,12 +390,14 @@ function BrevoForm(props) {
         className="sib-container--large sib-container--vertical"
         style={{
           textAlign: 'center',
-          backgroundColor: 'rgba(242,242,242,1)',
-          maxWidth: '33.75rem',
-          borderRadius: '0.1875rem',
+          backgroundColor: colors.white,
+          maxWidth: contentWidths.form,
+          borderRadius: '0.75rem',
           borderWidth: 1,
-          borderColor: '#C0CCD9',
+          borderColor: colors.subtleBorder,
           borderStyle: 'solid',
+          padding: padding.card,
+          boxShadow: '0 0.75rem 2rem rgba(38,42,45,.16), inset 0 0.0625rem 0 rgba(255,255,255,.8)',
           direction: 'ltr',
           boxSizing: 'border-box',
         }}
@@ -328,29 +414,31 @@ function BrevoForm(props) {
           action="https://223e2260.sibforms.com/serve/MUIFALdemznNVoCK3BT-NdrxYPWyQM6yQyRWjHssUfiPUK6FsNu60B8xYFDwURXRLjnlz0MptNh9FFIw11ITwLmPlGprEKvAnN6hYWeeFhmbWv3yFOyQfTH0iNbD244LbrYykq0WLZwwwIbT1ngVAZ7pLEUqLv5KY9xu-ohtBen-cogPRIc2IPUhaAPhZlOMwuVdtXLzj5HNSTjA"
           data-type="subscription"
         >
-          <div style={{ padding: 0, paddingBottom: '0.5rem' }}>
+          <div style={{ padding: 0, paddingBottom: spacing.extraSmall }}>
             <div
               className="sib-form-block"
               style={{
-                fontSize: '2rem',
+                fontSize: fontSizes.headingSmall,
                 textAlign: 'left',
-                fontWeight: 700,
-                fontFamily: '"Futura", sans-serif',
-                color: '#000000',
+                fontWeight: fontWeights.semibold,
+                lineHeight: lineHeights.heading,
+                fontFamily: typography.fontFamily,
+                color: colors.bodyText,
                 backgroundColor: 'transparent',
               }}
             >
               <p>Join the Community</p>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div
               className="sib-form-block"
               style={{
-                fontSize: '1rem',
+                fontSize: fontSizes.body,
+                lineHeight: lineHeights.relaxed,
                 textAlign: 'left',
-                fontFamily: '"Futura", sans-serif',
-                color: '#000000',
+                fontFamily: typography.fontFamily,
+                color: colors.mutedText,
                 backgroundColor: 'transparent',
               }}
             >
@@ -359,18 +447,20 @@ function BrevoForm(props) {
               </div>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div className="sib-input sib-form-block">
               <div className="form__entry entry_block">
                 <div className="form__label-row ">
                   <label
                     className="entry__label"
                     style={{
-                      fontWeight: 700,
+                      fontWeight: fontWeights.semibold,
                       textAlign: 'left',
-                      fontSize: '1rem',
-                      fontFamily: '"Futura", sans-serif',
-                      color: '#000000',
+                      fontSize: fontSizes.smallText,
+                      fontFamily: typography.fontFamily,
+                      color: colors.bodyText,
+                      lineHeight: lineHeights.standard,
+                      marginBottom: brevoStyleValues.labelBottomSpacing,
                     }}
                     htmlFor="FIRSTNAME"
                     data-required="*"
@@ -393,30 +483,32 @@ function BrevoForm(props) {
                 <label
                   className="entry__error entry__error--primary"
                   style={{
-                    fontSize: '1rem',
+                    fontSize: fontSizes.body,
                     textAlign: 'left',
-                    fontFamily: '"Helvetica", sans-serif',
-                    color: '#661d1d',
-                    backgroundColor: '#ffeded',
-                    borderRadius: '0.1875rem',
-                    borderColor: '#ff4949',
+                    fontFamily: typography.fontFamily,
+                    color: colors.errorText,
+                    backgroundColor: colors.errorBackground,
+                    borderRadius: brevoStyleValues.messageRadius,
+                    borderColor: colors.errorBorder,
                   }}
                 ></label>
               </div>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div className="sib-input sib-form-block">
               <div className="form__entry entry_block">
                 <div className="form__label-row ">
                   <label
                     className="entry__label"
                     style={{
-                      fontWeight: 700,
+                      fontWeight: fontWeights.semibold,
                       textAlign: 'left',
-                      fontSize: '1rem',
-                      fontFamily: '"Futura", sans-serif',
-                      color: '#000000',
+                      fontSize: fontSizes.smallText,
+                      fontFamily: typography.fontFamily,
+                      color: colors.bodyText,
+                      lineHeight: lineHeights.standard,
+                      marginBottom: brevoStyleValues.labelBottomSpacing,
                     }}
                     htmlFor="LASTNAME"
                     data-required="*"
@@ -439,30 +531,32 @@ function BrevoForm(props) {
                 <label
                   className="entry__error entry__error--primary"
                   style={{
-                    fontSize: '1rem',
+                    fontSize: fontSizes.body,
                     textAlign: 'left',
-                    fontFamily: '"Helvetica", sans-serif',
-                    color: '#661d1d',
-                    backgroundColor: '#ffeded',
-                    borderRadius: '0.1875rem',
-                    borderColor: '#ff4949',
+                    fontFamily: typography.fontFamily,
+                    color: colors.errorText,
+                    backgroundColor: colors.errorBackground,
+                    borderRadius: brevoStyleValues.messageRadius,
+                    borderColor: colors.errorBorder,
                   }}
                 ></label>
               </div>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div className="sib-input sib-form-block">
               <div className="form__entry entry_block">
                 <div className="form__label-row ">
                   <label
                     className="entry__label"
                     style={{
-                      fontWeight: 700,
+                      fontWeight: fontWeights.semibold,
                       textAlign: 'left',
-                      fontSize: '1rem',
-                      fontFamily: '"Futura", sans-serif',
-                      color: '#000000',
+                      fontSize: fontSizes.smallText,
+                      fontFamily: typography.fontFamily,
+                      color: colors.bodyText,
+                      lineHeight: lineHeights.standard,
+                      marginBottom: brevoStyleValues.labelBottomSpacing,
                     }}
                     htmlFor="EMAIL"
                     data-required="*"
@@ -484,19 +578,19 @@ function BrevoForm(props) {
                 <label
                   className="entry__error entry__error--primary"
                   style={{
-                    fontSize: '1rem',
+                    fontSize: fontSizes.body,
                     textAlign: 'left',
-                    fontFamily: '"Helvetica", sans-serif',
-                    color: '#661d1d',
-                    backgroundColor: '#ffeded',
-                    borderRadius: '0.1875rem',
-                    borderColor: '#ff4949',
+                    fontFamily: typography.fontFamily,
+                    color: colors.errorText,
+                    backgroundColor: colors.errorBackground,
+                    borderRadius: brevoStyleValues.messageRadius,
+                    borderColor: colors.errorBorder,
                   }}
                 ></label>
               </div>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div className="sib-optin sib-form-block">
               <div className="form__entry entry_mcq">
                 <div className="form__label-row ">
@@ -506,9 +600,9 @@ function BrevoForm(props) {
                       <span className="checkbox checkbox_tick_positive" style={{ marginLeft: '' }} />
                       <span
                         style={{
-                          fontSize: '0.875rem',
+                          fontSize: fontSizes.caption,
                           textAlign: 'left',
-                          fontFamily: '"Helvetica", sans-serif',
+                          fontFamily: typography.fontFamily,
                           color: '#3C4858',
                           backgroundColor: 'transparent',
                         }}
@@ -527,13 +621,13 @@ function BrevoForm(props) {
                 <label
                   className="entry__error entry__error--primary"
                   style={{
-                    fontSize: '1rem',
+                    fontSize: fontSizes.body,
                     textAlign: 'left',
-                    fontFamily: '"Helvetica", sans-serif',
-                    color: '#661d1d',
-                    backgroundColor: '#ffeded',
-                    borderRadius: '0.1875rem',
-                    borderColor: '#ff4949',
+                    fontFamily: typography.fontFamily,
+                    color: colors.errorText,
+                    backgroundColor: colors.errorBackground,
+                    borderRadius: brevoStyleValues.messageRadius,
+                    borderColor: colors.errorBorder,
                   }}
                 ></label>
                 <label
@@ -541,8 +635,8 @@ function BrevoForm(props) {
                   style={{
                     fontSize: '0.75rem',
                     textAlign: 'left',
-                    fontFamily: '"Futura", sans-serif',
-                    color: '#8390A4',
+                    fontFamily: typography.fontFamily,
+                    color: '#4b5563',
                   }}
                 >
                   You may unsubscribe at any time using the link in our newsletter.
@@ -550,19 +644,21 @@ function BrevoForm(props) {
               </div>
             </div>
           </div>
-          <div style={{ padding: '0.5rem 0' }}>
+          <div style={{ padding: brevoStyleValues.rowPadding }}>
             <div className="sib-form-block" style={{ textAlign: 'center' }}>
               <button
                 className="sib-form-block__button sib-form-block__button-with-loader"
                 style={{
-                  fontSize: '1rem',
+                  fontSize: fontSizes.body,
                   textAlign: 'left',
-                  fontWeight: 700,
-                  fontFamily: '"Futura", sans-serif',
-                  color: '#000000',
-                  backgroundColor: '#ffc315',
-                  borderRadius: '1.25rem',
+                  fontWeight: fontWeights.bold,
+                  fontFamily: typography.fontFamily,
+                  color: colors.bodyText,
+                  backgroundColor: colors.actionYellow,
+                  borderRadius: borderRadii.extraLarge,
                   borderWidth: 0,
+                  padding: '0.875rem 1.5rem',
+                  boxShadow: brevoStyleValues.submitButtonShadow,
                 }}
                 form="sib-form"
                 type="submit"
@@ -577,7 +673,14 @@ function BrevoForm(props) {
               </button>
             </div>
           </div>
-          <input type="text" name="email_address_check" defaultValue="" className="input--hidden" />
+          <input
+            type="text"
+            name="email_address_check"
+            defaultValue=""
+            className="input--hidden"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
           <input type="hidden" name="locale" defaultValue="en" />
         </form>
       </div>

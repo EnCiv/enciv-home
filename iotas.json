@@ -11,49 +11,66 @@
       "blocks": [
         {
           "key": "HeroBlock",
-          "subject": "Politics is dividing us - EnCiv is uniting us",
+          "subject": "Politics is dividing us.\n EnCiv is uniting us.",
+          "actionText": "Start Discussion",
+          "action": "/national-deliberations",
+          "secondaryActionText": "Learn More",
+          "secondaryAction": "/about",
+          "variant": "homepage",
           "imgUrlObj": {
-            "highRes": "https://res.cloudinary.com/hf6mryjpf/image/upload/v1715626901/assets/header_image_no_text_hw5vnf.png",
-            "lowRes": "https://res.cloudinary.com/hf6mryjpf/image/upload/v1716234364/assets/EnCiv__Landing_Page_Image_Mobile_xrkvci.png"
+            "highRes": "/assets/images/home-hero.webp",
+            "lowRes": "/assets/images/home-hero.webp"
           }
-        },
-        {
-          "key": "TextBlock",
-          "mode": "dark",
-          "description": "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.\n\nEnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes.",
-          "actionText": "Subscribe for free"
         },
         {
           "key": "CivilPursuitQuestionsBlock",
           "mode": "light",
           "subject": "National Deliberations",
-          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better."
+          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better.",
+          "variant": "homepage"
         },
         {
-          "key": "TextBlock",
-          "mode": "dark",
-          "subject": "When we speak as One",
-          "description": "We’re fed up with (and frankly scared of) the current political system\n\nSick of partisan gridlock that stops real policy and productive discussion\n\nDone with the media that only presents the most viral candidate moments and polarized takes\n\nThere is currently no cross-partisan discourse to address the biggest problems facing our country. And we can’t vote those solutions into power; once we get to the polls, it’s hard to know what policies and positions each candidate stands for.\n\n**[65% of our country believes the current system is on the wrong track.](https://www.realclearpolling.com/polls/state-of-the-union/direction-of-country) Together, we can fix it.**\n\nTo overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.\n\nJoin EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one.",
-          "actionText": "Get the Newsletter"
-        },
-        {
-          "key": "TextBlock",
-          "mode": "light",
-          "subject": "No Partisanship. No Sponsorship. Just Productive Dialogue.",
-          "subPoints": [
-            "We’ re nonpartisan – we never endorse a particular party, policy, or candidate.",
-            "We’re cross-partisan – we actively seek out and give voice to multiple perspectives.",
-            "We’re community-led and community-built – we’re not supported by any corporation."
+          "key": "HomeMissionBlock",
+          "title": "Our Mission",
+          "paragraphs": [
+            "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.",
+            "EnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes."
           ],
-          "actionText": "More About Us",
-          "action": "/about"
+          "actionText": "Subscribe for free",
+          "titleId": "home-mission-title"
         },
         {
-          "key": "TextBlock",
-          "mode": "dark",
-          "subject": "Built by the People, for the People",
-          "description": "If you believe that there's a better way to make the best national decisions and it starts with productive national dialogue...\n\n<p style=\"text-align:center\">**We're building it! Together.**</p>",
-          "actionText": "Find out more"
+          "key": "HomeConcernsBlock",
+          "title": "When we speak as One",
+          "concerns": [
+            {
+              "text": "We’re fed up with (and frankly scared of) the current political system",
+              "image": "/assets/images/home-concern-1.webp"
+            },
+            {
+              "text": "Sick of partisan gridlock that stops real policy and productive discussion",
+              "image": "/assets/images/home-concern-2.webp"
+            },
+            {
+              "text": "Done with the media that only presents the most viral candidate moments and polarized takes",
+              "image": "/assets/images/home-concern-3.webp"
+            },
+            {
+              "text": "There is currently no cross-partisan discourse to address the biggest problems facing our country",
+              "image": "/assets/images/home-concern-4.webp"
+            }
+          ],
+          "feature": {
+            "image": "/assets/images/home-feature-65-percent.webp",
+            "title": "65% of our country believes the current system is on the wrong track.",
+            "paragraphs": [
+              "Together, we can fix it.",
+              "To overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.",
+              "Join EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one."
+            ],
+            "actionText": "Join the community"
+          },
+          "titleId": "home-speak-title"
         },
         {
           "key": "Faq",
@@ -84,45 +101,20 @@
       ],
       "metaTags": [
         "property=\"og:image\" content=\"https://res.cloudinary.com/hf6mryjpf/image/upload/c_scale,q_36,w_1920/v1762404581/Gemini_Generated_Image_w4n4rhw4n4rhw4n4_of_people_deliberating_with_capital_in_background_cc3jet.jpg\""
-      ]
-    }
-  },
-  {
-    "_id": {
-      "$oid": "66831965f4713a6d48ec60e8"
-    },
-    "path": "/home",
-    "subject": "EnCiv - Home",
-    "description": "EnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes.",
-    "webComponent": {
-      "webComponent": "Home",
-      "blocks": [
-        {
-          "key": "HeroBlock",
-          "subject": "Politics is dividing us - EnCiv is uniting us",
-          "imgUrlObj": {
-            "highRes": "https://res.cloudinary.com/hf6mryjpf/image/upload/v1715626901/assets/header_image_no_text_hw5vnf.png",
-            "lowRes": "https://res.cloudinary.com/hf6mryjpf/image/upload/v1716234364/assets/EnCiv__Landing_Page_Image_Mobile_xrkvci.png"
-          }
-        },
+      ],
+      "legacyBlocks": [
         {
           "key": "TextBlock",
           "mode": "dark",
           "description": "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.\n\nEnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes.",
-          "actionText": "Join the Community"
-        },
-        {
-          "key": "CivilPursuitQuestionsBlock",
-          "mode": "light",
-          "subject": "National Deliberations",
-          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better."
+          "actionText": "Subscribe for free"
         },
         {
           "key": "TextBlock",
           "mode": "dark",
           "subject": "When we speak as One",
           "description": "We’re fed up with (and frankly scared of) the current political system\n\nSick of partisan gridlock that stops real policy and productive discussion\n\nDone with the media that only presents the most viral candidate moments and polarized takes\n\nThere is currently no cross-partisan discourse to address the biggest problems facing our country. And we can’t vote those solutions into power; once we get to the polls, it’s hard to know what policies and positions each candidate stands for.\n\n**[65% of our country believes the current system is on the wrong track.](https://www.realclearpolling.com/polls/state-of-the-union/direction-of-country) Together, we can fix it.**\n\nTo overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.\n\nJoin EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one.",
-          "actionText": "Join the Community"
+          "actionText": "Get the Newsletter"
         },
         {
           "key": "TextBlock",
@@ -141,7 +133,83 @@
           "mode": "dark",
           "subject": "Built by the People, for the People",
           "description": "If you believe that there's a better way to make the best national decisions and it starts with productive national dialogue...\n\n<p style=\"text-align:center\">**We're building it! Together.**</p>",
-          "actionText": "Join the Community"
+          "actionText": "Find out more"
+        }
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "66831965f4713a6d48ec60e8"
+    },
+    "path": "/home",
+    "subject": "EnCiv - Home",
+    "description": "EnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes.",
+    "webComponent": {
+      "webComponent": "Home",
+      "blocks": [
+        {
+          "key": "HeroBlock",
+          "subject": "Politics is dividing us - EnCiv is uniting us",
+          "actionText": "Start Discussion",
+          "action": "/national-deliberations",
+          "secondaryActionText": "Learn More",
+          "secondaryAction": "/about",
+          "variant": "homepage",
+          "imgUrlObj": {
+            "highRes": "/assets/images/home-hero.webp",
+            "lowRes": "/assets/images/home-hero.webp"
+          }
+        },
+        {
+          "key": "CivilPursuitQuestionsBlock",
+          "mode": "light",
+          "subject": "National Deliberations",
+          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better.",
+          "variant": "homepage"
+        },
+        {
+          "key": "HomeMissionBlock",
+          "title": "Our Mission",
+          "paragraphs": [
+            "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.",
+            "EnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes."
+          ],
+          "actionText": "Subscribe for free",
+          "titleId": "home-mission-title"
+        },
+        {
+          "key": "HomeConcernsBlock",
+          "title": "When we speak as One",
+          "concerns": [
+            {
+              "text": "We’re fed up with (and frankly scared of) the current political system",
+              "image": "/assets/images/home-concern-1.webp"
+            },
+            {
+              "text": "Sick of partisan gridlock that stops real policy and productive discussion",
+              "image": "/assets/images/home-concern-2.webp"
+            },
+            {
+              "text": "Done with the media that only presents the most viral candidate moments and polarized takes",
+              "image": "/assets/images/home-concern-3.webp"
+            },
+            {
+              "text": "There is currently no cross-partisan discourse to address the biggest problems facing our country",
+              "image": "/assets/images/home-concern-4.webp"
+            }
+          ],
+          "feature": {
+            "image": "/assets/images/home-feature-65-percent.webp",
+            "title": "65% of our country believes the current system is on the wrong track.",
+            "paragraphs": [
+              "Together, we can fix it.",
+              "To overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.",
+              "Join EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one."
+            ],
+            "actionText": "Join the community"
+          },
+          "titleId": "home-speak-title"
         },
         {
           "key": "Faq",
@@ -169,6 +237,40 @@
             }
           ]
         }
+      ],
+      "legacyBlocks": [
+        {
+          "key": "TextBlock",
+          "mode": "dark",
+          "description": "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.\n\nEnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes.",
+          "actionText": "Join the Community"
+        },
+        {
+          "key": "TextBlock",
+          "mode": "dark",
+          "subject": "When we speak as One",
+          "description": "We’re fed up with (and frankly scared of) the current political system\n\nSick of partisan gridlock that stops real policy and productive discussion\n\nDone with the media that only presents the most viral candidate moments and polarized takes\n\nThere is currently no cross-partisan discourse to address the biggest problems facing our country. And we can’t vote those solutions into power; once we get to the polls, it’s hard to know what policies and positions each candidate stands for.\n\n**[65% of our country believes the current system is on the wrong track.](https://www.realclearpolling.com/polls/state-of-the-union/direction-of-country) Together, we can fix it.**\n\nTo overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.\n\nJoin EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one.",
+          "actionText": "Join the Community"
+        },
+        {
+          "key": "TextBlock",
+          "mode": "light",
+          "subject": "No Partisanship. No Sponsorship. Just Productive Dialogue.",
+          "subPoints": [
+            "We’ re nonpartisan – we never endorse a particular party, policy, or candidate.",
+            "We’re cross-partisan – we actively seek out and give voice to multiple perspectives.",
+            "We’re community-led and community-built – we’re not supported by any corporation."
+          ],
+          "actionText": "More About Us",
+          "action": "/about"
+        },
+        {
+          "key": "TextBlock",
+          "mode": "dark",
+          "subject": "Built by the People, for the People",
+          "description": "If you believe that there's a better way to make the best national decisions and it starts with productive national dialogue...\n\n<p style=\"text-align:center\">**We're building it! Together.**</p>",
+          "actionText": "Join the Community"
+        }
       ]
     }
   },
@@ -176,7 +278,7 @@
     "_id": { "$oid": "662ed3cfacc9c45708727e1e" },
     "path": "/about",
     "subject": "Our Mission",
-    "description": "## Our Mission\n\nEnCiv exists to transform the way Americans practice democracy. We challenge sensationalism and polarization in our civic and political discourse by offering online tools to power widespread, cross-partisan discourse and a channel for better communication between candidates and voters to support better decision-making at the ballot box.\n\n### Why Discourse Works\n\nEnCiv draws on decades of research into the principles of human interaction, civic discourse, dialogue and deliberation, and constructive decision-making. This research teaches us that well designed discussion processes that facilitate everyone speaking and listening yield the best results.\n\nWhile it’s easy to assume that online connection is inferior to live interactions in fostering respect and constructive collaboration, we believe the opposite. When supported by systems designed with neutrality in mind, online discourse has the potential to establish a higher bar for universally respectful, broadly inclusive conversation — ultimately driving positive results.\n\n### The EnCiv Team\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/c_crop,g_faces:center,h_320,w_320/v1715289413/assets/DavidFridley_320x400_dv2xnt.jpg\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>David Fridley</b> CEO, Chairperson of the Board, CTO. Social Entrepreneur, Founder of Synaccord, LLC, product manager, full stack developer, and 30+ years experience in voice and video over the internet. He received his MBA from Suffolk University, holds a BA in Computer Science from UC San Diego, and has over 12 years of experience in software and hardware engineering.</p></div>\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/v1716485328/assets/adolf-gundersen.png\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>Adolf G. Gundersen</b>, Co-Founder, Board Member, VP &amp; Research Director at Interactivity Foundation. Thirty years experience as theorist and practitioner of democratic discussion. Widely published in the field of democratic discourse, most recently as co-author of Let's Talk Politics: Restoring Civility through Exploratory Discussion. Ph.D. in political science.</p></div>\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/v1716485183/assets/sorin-matei.png\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>Sorin Matei</b>, Board Member of EnCiv, Communications Professor, Purdue University. Matei studies the relationship between information technology and social structures. His teaching portfolio includes social media analytics, online interaction and facilitation, and global social media research. Ph.D. in communication.</p></div>",
+    "description": "## Our Mission\n\nEnCiv exists to transform the way Americans practice democracy. We challenge sensationalism and polarization in our civic and political discourse by offering online tools to power widespread, cross-partisan discourse and a channel for better communication between candidates and voters to support better decision-making at the ballot box.\n\n### Why Discourse Works\n\nEnCiv draws on decades of research into the principles of human interaction, civic discourse, dialogue and deliberation, and constructive decision-making. This research teaches us that well designed discussion processes that facilitate everyone speaking and listening yield the best results.\n\nWhile it’s easy to assume that online connection is inferior to live interactions in fostering respect and constructive collaboration, we believe the opposite. When supported by systems designed with neutrality in mind, online discourse has the potential to establish a higher bar for universally respectful, broadly inclusive conversation — ultimately driving positive results.\n\n### The EnCiv Team\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/c_crop,g_faces:center,h_320,w_320/v1715289413/assets/DavidFridley_320x400_dv2xnt.jpg\" alt=\"David Fridley\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>David Fridley</b> CEO, Chairperson of the Board, CTO. Social Entrepreneur, Founder of Synaccord, LLC, product manager, full stack developer, and 30+ years experience in voice and video over the internet. He received his MBA from Suffolk University, holds a BA in Computer Science from UC San Diego, and has over 12 years of experience in software and hardware engineering.</p></div>\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/v1716485328/assets/adolf-gundersen.png\" alt=\"Adolf G. Gundersen\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>Adolf G. Gundersen</b>, Co-Founder, Board Member, VP &amp; Research Director at Interactivity Foundation. Thirty years experience as theorist and practitioner of democratic discussion. Widely published in the field of democratic discourse, most recently as co-author of Let's Talk Politics: Restoring Civility through Exploratory Discussion. Ph.D. in political science.</p></div>\n\n<div style=\"clear:both;overflow:hidden;margin-top:1.5rem\"><img src=\"https://res.cloudinary.com/hf6mryjpf/image/upload/v1716485183/assets/sorin-matei.png\" alt=\"Sorin Matei\" style=\"width:8rem;float:left;margin-right:1.5rem\"/><p><b>Sorin Matei</b>, Board Member of EnCiv, Communications Professor, Purdue University. Matei studies the relationship between information technology and social structures. His teaching portfolio includes social media analytics, online interaction and facilitation, and global social media research. Ph.D. in communication.</p></div>",
     "webComponent": {
       "webComponent": "About",
       "imgUrl": "https://res.cloudinary.com/hf6mryjpf/image/upload/c_crop,g_south,h_629/v1716234444/assets/EnCiv__Our_Mission_Image_obe2bs.png"
@@ -186,9 +288,10 @@
     "_id": { "$oid": "663bf75092723e19b45a9398" },
     "path": "/irs-forms",
     "subject": "IRS Forms",
-    "description": "## IRS Forms\n\n###[IRS Tax Exemption Determination Letter June 20, 2018](https://drive.google.com/file/d/17JF7wiZzvRi3UYoA68mCvXwuwhzJRBVh/view)\n\n### [IRS Form 990-PF 2024](https://drive.google.com/file/d/15-eoO7M8HnuOsmQ7aiLRkeJ1dgTTpYcH/view)\n\n### [IRS Form 990-PF 2023](https://drive.google.com/file/d/1ErvY70ALJQdEvjbja5mbLODyy99v2xdG/view)\n\n### [IRS Form 990-PF 2022](https://drive.google.com/file/d/1iMdfg1RQW78B4fmo-JkUuW4hgcIMaV-f/view)\n\n### [IRS Form 990-PF 2021](https://drive.google.com/file/d/17ORn5UYpPUQc9g9d51D1gz2Pt7ZeNRGL/view)\n\n### [IRS Form 990-PF 2020](https://drive.google.com/file/d/1Z6uSQ-LAvEERmrplmSqLamew-kSOj7TG/view)\n\n### [IRS Form 990-PF 2019](https://drive.google.com/file/d/1Vl-EIcmwVM459zNBoYFzH2aSLBgh8huI/view)\n\n### [IRS Form 990-PF 2018](https://drive.google.com/file/d/1Zbj4Pe9gqCJ5zVMMT-V_zi-gZWa3HfQX/view)\n\n",
+    "description": "## IRS Forms\n\n### [IRS Tax Exemption Determination Letter June 20, 2018](https://drive.google.com/file/d/17JF7wiZzvRi3UYoA68mCvXwuwhzJRBVh/view)\n\n### [IRS Form 990-PF 2024](https://drive.google.com/file/d/15-eoO7M8HnuOsmQ7aiLRkeJ1dgTTpYcH/view)\n\n### [IRS Form 990-PF 2023](https://drive.google.com/file/d/1ErvY70ALJQdEvjbja5mbLODyy99v2xdG/view)\n\n### [IRS Form 990-PF 2022](https://drive.google.com/file/d/1iMdfg1RQW78B4fmo-JkUuW4hgcIMaV-f/view)\n\n### [IRS Form 990-PF 2021](https://drive.google.com/file/d/17ORn5UYpPUQc9g9d51D1gz2Pt7ZeNRGL/view)\n\n### [IRS Form 990-PF 2020](https://drive.google.com/file/d/1Z6uSQ-LAvEERmrplmSqLamew-kSOj7TG/view)\n\n### [IRS Form 990-PF 2019](https://drive.google.com/file/d/1Vl-EIcmwVM459zNBoYFzH2aSLBgh8huI/view)\n\n### [IRS Form 990-PF 2018](https://drive.google.com/file/d/1Zbj4Pe9gqCJ5zVMMT-V_zi-gZWa3HfQX/view)\n\n",
     "webComponent": {
       "webComponent": "Markdown",
+      "formLinkMode": "button",
       "style": { "minHeight": "65vh" }
     }
   },
@@ -672,10 +775,58 @@
       "webComponent": "Home",
       "blocks": [
         {
+          "key": "HeroBlock",
+          "variant": "homepage"
+        },
+        {
           "key": "CivilPursuitQuestionsBlock",
           "mode": "light",
           "subject": "National Deliberations",
-          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better."
+          "description": "We are hosting large scale national deliberations to identify the issues that unite us as a country and the solutions that have broad support across the political spectrum. Join us to be part of this historic effort to unite our country through productive discourse.\n\nThis is not a survey, this is a new kind of tool that is designed to help us discuss our ideas and productively converge on what unites us.\n\nAfter expressing your views, you will get to see others, and you will get to say why some are more or less important to discuss further. And you will get to see what others say as well. Then after each round we will invite you back to be part of the next one, considering the most unifying ideas from the previous round, until we converge on the conclusions that unite us.\n\nThis is a new tool, early in its development and we invite you to provide feedback along the way so we can keep making it better.",
+          "variant": "homepage"
+        },
+        {
+          "key": "HomeMissionBlock",
+          "title": "Our Mission",
+          "paragraphs": [
+            "We’re trapped in a polarized echo chamber built to enrage citizens, control politicians, and drive We the People out of the political process.",
+            "EnCiv is forging the first-of-its-kind, cross-partisan discourse platform that enables Americans across the political spectrum to collaborate at scale to identify and address our toughest problems and drive tangible outcomes."
+          ],
+          "actionText": "Subscribe for free",
+          "titleId": "home-mission-title"
+        },
+        {
+          "key": "HomeConcernsBlock",
+          "title": "When we speak as One",
+          "concerns": [
+            {
+              "text": "We’re fed up with (and frankly scared of) the current political system",
+              "image": "/assets/images/home-concern-1.webp"
+            },
+            {
+              "text": "Sick of partisan gridlock that stops real policy and productive discussion",
+              "image": "/assets/images/home-concern-2.webp"
+            },
+            {
+              "text": "Done with the media that only presents the most viral candidate moments and polarized takes",
+              "image": "/assets/images/home-concern-3.webp"
+            },
+            {
+              "text": "There is currently no cross-partisan discourse to address the biggest problems facing our country",
+              "image": "/assets/images/home-concern-4.webp"
+            }
+          ],
+          "feature": {
+            "image": "/assets/images/home-feature-65-percent.webp",
+            "title": "65% of our country believes the current system is on the wrong track.",
+            "paragraphs": [
+              "Together, we can fix it.",
+              "To overcome the forces polarizing us, we must have national discussions that organize, rather than suppress, differing voices and delve into the value of these perspectives to find the awesome solutions that unite us.",
+              "Join EnCiv to become part of a community of diverse, dedicated volunteers helping to foster this deliberation until politicians listen when we speak as one."
+            ],
+            "actionText": "Join the community"
+          },
+          "titleId": "home-speak-title"
         }
       ],
       "metaTags": [
@@ -3124,5 +3275,12 @@
         "property=\"og:image\" content=\"https://res.cloudinary.com/hf6mryjpf/image/upload/v1782189022/assets/Diverse_People_Deliberating_in_front_of_Capitol_building._2027bfad-4c4a-47d6-85d3-0f09ca068413_bjuzmj.jpg\""
       ]
     }
+  },
+  {
+    "_id": { "$oid": "6976c7050000000000000001" },
+    "path": "/civil-pursuit",
+    "subject": "Civil Pursuit",
+    "description": "Civil Pursuit is EnCiv's non-partisan platform for civic debate.",
+    "webComponent": "CivilPursuitPage"
   }
 ]
