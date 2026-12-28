@@ -18,9 +18,13 @@ not a blanket claim that every previous page behavior is unchanged.
 
 ## Implemented scope
 
-- **Home:** [`Home`](../app/web-components/home.js) selects the hero,
-  deliberations, and FAQ from the supplied blocks, and renders additional
-  mission and concern sections in the component. Deliberations still come
+The Home wrapper was subsequently restored to iota-driven block rendering;
+see the [Home wrapper specification](./home-iota-wrapper.md) for that change
+and its deployment requirements.
+
+- **Home:** [`Home`](../app/web-components/home.js) renders the supplied
+  blocks in order. Separate mission and concern blocks receive their content
+  from the iota alongside the hero, deliberations, and FAQ. Deliberations still come
   from the `get-civil-pursuit-questions` socket API. The question block
   distinguishes loading, empty, and invalid-response states.
 - **Mission and tools:** [`About`](../app/web-components/about.js) renders
@@ -43,9 +47,9 @@ not a blanket claim that every previous page behavior is unchanged.
   the main content, and an absent iota renders a not-found page with routes
   back to Home and Articles.
 
-Page configuration is in [`iotas.json`](../iotas.json). The redesigned
-homepage does not render every block in that data, so editing an unused block
-alone will not change its corresponding hard-coded section.
+Page configuration is in [`iotas.json`](../iotas.json). Older TextBlocks that
+the redesign did not render are retained as `legacyBlocks`, not rendered
+blocks; the active mission and concern content lives in their configured blocks.
 
 ## Design and implementation decisions
 

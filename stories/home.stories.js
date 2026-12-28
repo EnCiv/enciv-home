@@ -3,7 +3,7 @@ import iotas from '../iotas.json'
 
 import React, { useLayoutEffect, useState } from 'react'
 import { createUseStyles } from 'react-jss'
-import { expect, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 const rasterAssetFiles = require.context(
   '../assets/images',
@@ -20,7 +20,7 @@ const assetEntries = [
 export default {
   title: 'Home',
   component: App,
-  decorators: [Story => <HomeStoryDecorator Story={Story} />],
+  decorators: [(Story, context) => <HomeStoryDecorator Story={Story} response={context.parameters.questionResponse} />],
 }
 
 const mockQuestions = [
@@ -42,19 +42,22 @@ const mockQuestions = [
   },
 ]
 
-function HomeStoryDecorator({ Story }) {
+function HomeStoryDecorator({ Story, response }) {
   useLayoutEffect(() => {
     const previousSocket = window.socket
     window.socket = {
       emit: (event, callback) => {
-        if (event === 'get-civil-pursuit-questions') callback(mockQuestions)
+        if (event === 'get-civil-pursuit-questions') {
+          if (response === 'loading') return
+          callback(response === 'empty' ? [] : response === 'error' ? null : mockQuestions)
+        }
       },
     }
     return () => {
       if (previousSocket) window.socket = previousSocket
       else delete window.socket
     }
-  }, [])
+  }, [response])
 
   return <Story />
 }
@@ -75,7 +78,7 @@ function HomeStoryRouter({ blocks }) {
   return <div onClickCapture={navigate}><App iota={page} onNavigate={setRoute} /></div>
 }
 
-const blocks = [
+const sampleBlocks = [
   {
     key: 'HeroBlock',
     subject: 'Politics is dividing us.\n EnCiv is uniting us.',
@@ -215,13 +218,92 @@ Together, we can fix it.\n\nTo overcome the forces polarizing us, we must have n
     ],
   },
 ]
+
+const blocks = iotas.find(page => page.path === '/').webComponent.blocks.map(block => {
+  const sample = sampleBlocks.find(item => item.key === block.key)
+  if (!sample) return block
+  return block.variant ? { ...sample, variant: block.variant } : sample
+})
 export const Primary = {
   args: { blocks },
+  tags: ['home-wrapper'],
   render: args => <HomeStoryRouter blocks={args.blocks} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     expect(canvas.getByRole('link', { name: 'Learn More' }).getAttribute('href')).toBe('/about')
+    expect(canvas.getByRole('heading', { name: 'Our Mission' })).toBeTruthy()
+    expect(canvas.getByRole('heading', { name: 'When we speak as One' })).toBeTruthy()
+    await waitFor(() => expect(canvas.getByText(mockQuestions[0].subject)).toBeTruthy())
+    await userEvent.click(canvas.getByRole('button', { name: 'Subscribe for free' }))
+    await waitFor(() => expect(canvas.getByLabelText('Email Address')).toBeTruthy())
   },
+}
+
+export const ConfiguredBlockOrder = {
+  tags: ['home-wrapper'],
+  args: {
+    blocks: [
+      { key: 'TextBlock', subject: 'First configured block', description: 'First block description' },
+      { key: 'NotARegisteredBlock' },
+      { key: 'TextBlock', subject: 'Second configured block', description: 'Second block description' },
+    ],
+  },
+  render: args => <HomeStoryRouter blocks={args.blocks} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const headings = Array.from(canvasElement.querySelectorAll('main h2'), element => element.textContent)
+    expect(headings).toEqual(['First configured block', 'Second configured block'])
+    expect(canvas.getByText('First block description')).toBeTruthy()
+    expect(canvas.getByText('Second block description')).toBeTruthy()
+    expect(canvas.queryByText('Our Mission')).toBeNull()
+  },
+}
+
+export const RepeatedMissionBlocks = {
+  tags: ['home-wrapper'],
+  args: {
+    blocks: [
+      { key: 'HomeMissionBlock', title: 'First mission', paragraphs: ['First message'], actionText: 'First action' },
+      { key: 'HomeMissionBlock', title: 'Second mission', paragraphs: ['Second message'], actionText: 'Second action' },
+    ],
+  },
+  render: args => <HomeStoryRouter blocks={args.blocks} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const first = canvas.getByRole('heading', { name: 'First mission' })
+    const second = canvas.getByRole('heading', { name: 'Second mission' })
+    expect(first.id).not.toBe(second.id)
+    expect(first.closest('section').getAttribute('aria-labelledby')).toBe(first.id)
+    expect(second.closest('section').getAttribute('aria-labelledby')).toBe(second.id)
+  },
+}
+
+const questionBlocks = [{ key: 'CivilPursuitQuestionsBlock', subject: 'National Deliberations', variant: 'homepage' }]
+
+export const QuestionsLoading = {
+  tags: ['home-wrapper'],
+  args: { blocks: questionBlocks },
+  parameters: { questionResponse: 'loading' },
+  render: args => <HomeStoryRouter blocks={args.blocks} />,
+  play: async ({ canvasElement }) => expect(within(canvasElement).getByText('Loading ...')).toBeTruthy(),
+}
+
+export const QuestionsEmpty = {
+  tags: ['home-wrapper'],
+  args: { blocks: questionBlocks },
+  parameters: { questionResponse: 'empty' },
+  render: args => <HomeStoryRouter blocks={args.blocks} />,
+  play: async ({ canvasElement }) =>
+    waitFor(() => expect(within(canvasElement).getByText('Nothing available at this time')).toBeTruthy()),
+}
+
+export const QuestionsError = {
+  tags: ['home-wrapper'],
+  args: { blocks: questionBlocks },
+  parameters: { questionResponse: 'error' },
+  render: args => <HomeStoryRouter blocks={args.blocks} />,
+  play: async ({ canvasElement }) =>
+    waitFor(() => expect(within(canvasElement).getByText('Nothing available at this time')).toBeTruthy()),
 }
 
 function AssetsGallery() {

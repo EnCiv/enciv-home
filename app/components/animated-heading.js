@@ -16,7 +16,7 @@ import { headingMotion } from '../theme'
  * uses it for the product steps. If the browser cannot observe scrolling,
  * the component is told to show the content without waiting.
  *
- * Used in [Home](../web-components/home.js), [About](../web-components/about.js),
+ * Used in [Home sections](./home-sections.js), [About](../web-components/about.js),
  * [Civil Pursuit](../web-components/civil-pursuit-page.js), and
  * [MarkdownBlock](./markdown-block.js).
  */

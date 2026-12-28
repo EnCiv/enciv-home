@@ -87,6 +87,7 @@ if (!global.logger) global.logger = console
 
 export const Home = {
   args: { iota },
+  tags: ['home-wrapper'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     expect(canvas.getByRole('link', { name: 'Learn More' }).getAttribute('href')).toBe('/about')
@@ -134,7 +135,16 @@ export const About = {
 
 const pageStory = path => ({ args: { iota: iotas.find(i => i.path === path) } })
 
-export const LegacyHome = pageStory('/home')
+export const LegacyHome = {
+  ...pageStory('/home'),
+  tags: ['home-wrapper'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    expect(canvas.getAllByRole('heading', { name: 'Our Mission' })).toHaveLength(1)
+    expect(canvas.getAllByRole('heading', { name: 'When we speak as One' })).toHaveLength(1)
+    expect(canvas.getByRole('heading', { name: 'Frequently Asked Questions' })).toBeTruthy()
+  },
+}
 export const IRSForms = pageStory('/irs-forms')
 export const OurTools = {
   args: { iota: iotas.find(i => i.path === '/our-tools') },
@@ -167,7 +177,18 @@ export const Cookies = pageStory('/cookies')
 export const Nondiscrimination = pageStory('/nondiscrimination')
 export const ResetPassword = pageStory('/resetPassword')
 export const FirstUSA = pageStory('/what-first-usa-1')
-export const NationalDeliberations = pageStory('/national-deliberations')
+export const NationalDeliberations = {
+  ...pageStory('/national-deliberations'),
+  tags: ['home-wrapper'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const main = canvasElement.querySelector('main')
+    expect(main.querySelector('h1').textContent).toBe('')
+    const headings = Array.from(main.querySelectorAll('h2'), heading => heading.textContent)
+    expect(headings).toEqual(['National Deliberations', 'Our Mission', 'When we speak as One'])
+    expect(canvas.queryByRole('heading', { name: 'Frequently Asked Questions' })).toBeNull()
+  },
+}
 export const StructuralUSA = pageStory('/what-structural-usa-1')
 export const LongTermUSA = pageStory('/what-long-term-usa-1')
 export const QuestionsUSA = pageStory('/what-questions-usa-1')
